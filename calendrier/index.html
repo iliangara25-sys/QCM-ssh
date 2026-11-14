@@ -410,6 +410,20 @@ function applyBiochimiePlanRevision() {
  for(const date of affected)reindexDate(date);
  planRevision=4;persist();
 }
+function applyWeekendUpdateRevision() {
+ if(planRevision>=5)return;
+ const affected=new Set();
+ const cm4=tasks.find(item=>item.id==="t7");
+ if(cm4){affected.add(cm4.date);cm4.done=true;}
+ const cm5=tasks.find(item=>item.id==="t11");
+ if(cm5){affected.add(cm5.date);affected.add("2026-11-14");cm5.date="2026-11-14";}
+ const glucides1=tasks.find(item=>item.id==="t10");
+ if(glucides1){affected.add(glucides1.date);affected.add("2026-11-15");glucides1.date="2026-11-15";}
+ const glucides2=tasks.find(item=>item.id==="t19");
+ if(glucides2){affected.add(glucides2.date);affected.add("2026-11-15");glucides2.date="2026-11-15";}
+ for(const date of affected)reindexDate(date);
+ planRevision=5;persist();
+}
 function shouldHidePastDay(date) {
  if(date>=localDate(new Date()))return false;
  const dayTasks=sortedTasks(date);
@@ -639,6 +653,7 @@ loadSavedState();
 applyPlanRevision();
 applySshPlanRevision();
 applyBiochimiePlanRevision();
+applyWeekendUpdateRevision();
 applySidebarState();
 const today=localDate(new Date());
 if(today>selectedDate&&today<"2026-12-04")selectedDate=today;
