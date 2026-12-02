@@ -1220,6 +1220,2019 @@
           "Proposition marquée vraie dans le corrigé ATLAS, sans justification supplémentaire."
         ]
       ]
+    },
+    {
+      "s": "Séance 3",
+      "th": "Morale, éthique et maladie",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Morale et éthique sont deux synonymes interchangeables.",
+          0,
+          "La morale renvoie à un ensemble de règles et de normes ; l’éthique est une réflexion critique sur les choix et les valeurs. Les notions sont liées, mais pas interchangeables."
+        ],
+        [
+          "La pathologisation désigne le processus par lequel un phénomène auparavant présent dans la société ou dans la vie des individus devient progressivement un objet de prise en charge médicale.",
+          1,
+          "La proposition reprend la définition donnée dans l’énoncé : un phénomène entre progressivement dans le champ de la pathologie et de sa prise en charge."
+        ],
+        [
+          "Le normativisme définit la maladie comme une souffrance vécue ; elle relève donc de la notion de valeur.",
+          1,
+          "Le normativisme accorde une place centrale à l’expérience vécue et aux valeurs, contrairement à une définition reposant seulement sur un dysfonctionnement biologique."
+        ],
+        [
+          "L’éthique de la discussion d’Habermas aboutit toujours à un consensus dès lors que ses règles sont appliquées.",
+          0,
+          "La procédure vise un consensus, mais elle ne garantit pas qu’un accord sera toujours atteint."
+        ],
+        [
+          "Un étudiant a des troubles de concentration qui retardent ses révisions, mais obtient de bonnes notes : cet exemple illustre la sickness.",
+          0,
+          "La sickness correspond à la dimension sociale du fait d’être malade. Des difficultés vécues relèveraient plutôt de l’illness ; l’énoncé ne montre pas de reconnaissance sociale comme malade."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 3",
+      "th": "Secret médical",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Un médecin peut déroger au secret médical s’il juge qu’une divulgation serait utile à la société, même si aucun texte ne prévoit cette possibilité.",
+          0,
+          "Le secret médical est une obligation. Les dérogations doivent être prévues par un texte ; le médecin ne crée pas librement une exception au nom de l’intérêt général."
+        ],
+        [
+          "Le Code de déontologie médicale est la source unique des sanctions en cas de violation du secret médical.",
+          0,
+          "La violation du secret peut notamment entraîner des sanctions pénales et disciplinaires. Les sanctions pénales relèvent du Code pénal ; elles ne sont pas définies uniquement par le Code de déontologie."
+        ],
+        [
+          "Après le décès d’une personnalité, le médecin peut communiquer certaines informations aux ayants droit afin qu’ils défendent la mémoire du défunt.",
+          1,
+          "La défense de la mémoire du défunt fait partie des motifs légaux permettant, sous conditions, la communication de certaines informations aux ayants droit."
+        ],
+        [
+          "Ce que le patient dit au médecin relève du secret, mais ce que le médecin comprend ou voit n’en relève pas.",
+          0,
+          "Le secret couvre ce qui est confié, mais aussi ce que le professionnel a vu, entendu ou compris dans l’exercice de ses fonctions."
+        ],
+        [
+          "Le secret médical favorise une relation de confiance et une communication libre et sincère, ce qui aide au diagnostic et à la prise en charge.",
+          1,
+          "La confidentialité protège le patient et encourage le partage d’informations nécessaires à des soins adaptés."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 3",
+      "th": "Secret médical",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Un adolescent de 16 ans révèle à son médecin traitant avoir subi un viol très récemment : le médecin peut effectuer un signalement.",
+          1,
+          "La protection d’un mineur victime de violences peut justifier une révélation dans les conditions prévues par la loi ; le secret n’interdit pas toute protection du mineur."
+        ],
+        [
+          "Un médecin peut parler publiquement de la situation médicale d’une célébrité si celle-ci a déjà rendu sa maladie publique.",
+          0,
+          "La divulgation publique par le patient ne lève pas automatiquement le secret professionnel du médecin."
+        ],
+        [
+          "La loi Kouchner du 2 mars 2004 porte sur le respect de la vie privée et le secret des informations médicales.",
+          0,
+          "La loi du 4 mars 2002 est la loi relative aux droits des malades et à la qualité du système de santé. La date et l’intitulé proposés sont erronés."
+        ],
+        [
+          "Une réquisition par un officier de police judiciaire peut constituer une dérogation au secret médical dans le cadre prévu par la loi.",
+          1,
+          "Une réquisition judiciaire légalement valable peut autoriser une communication limitée aux éléments concernés."
+        ],
+        [
+          "Un étudiant en médecine consulte le dossier de son ami hospitalisé avec l’autorisation de celui-ci, alors qu’il ne participe pas à ses soins : cela constitue une violation du secret.",
+          1,
+          "L’accord du patient ne donne pas à un étudiant non impliqué dans sa prise en charge un droit d’accès au dossier. L’accès doit être justifié par les fonctions et les soins."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 3",
+      "th": "Démarche clinique",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "L’évolution de la maladie fait partie de la thérapeutique.",
+          0,
+          "L’évolution attendue relève du temps pronostique. La thérapeutique concerne les actions et traitements proposés."
+        ],
+        [
+          "Il n’est pas grave de se tromper chaque jour car on est là pour apprendre.",
+          0,
+          "Le raisonnement clinique doit être rigoureux : les erreurs peuvent avoir des conséquences pour le patient. Il faut les analyser et les prévenir."
+        ],
+        [
+          "Il est obligatoire de voir un patient déjà connu avant de prescrire des examens complémentaires.",
+          0,
+          "Il n’existe pas une obligation générale formulée ainsi ; la démarche dépend de la situation clinique, des informations disponibles et de la pertinence des examens."
+        ],
+        [
+          "La méthode probabiliste est toujours la meilleure approche diagnostique parce que les statistiques probabilistes sont fiables.",
+          0,
+          "La logique probabiliste est utile, mais elle doit être articulée aux logiques analytique et pragmatique. Une probabilité n’est pas une certitude."
+        ],
+        [
+          "Pour réussir la démarche clinique, l’élément important est de faire bonne impression au patient.",
+          0,
+          "La relation de confiance et la communication sont importantes, mais « faire bonne impression » ne constitue pas un principe de raisonnement clinique."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 3",
+      "th": "Raisonnement clinique et EBM",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Les trois logiques permettant de générer des hypothèses diagnostiques sont les logiques probabiliste, pronostique et analytique.",
+          0,
+          "Les logiques classiquement distinguées dans ce cours sont probabiliste, analytique et pragmatique ; le pronostic constitue un temps de la démarche clinique."
+        ],
+        [
+          "La logique probabiliste privilégie les diagnostics les plus fréquents.",
+          1,
+          "Elle s’appuie sur la fréquence des maladies et leur probabilité dans la population ou le contexte clinique."
+        ],
+        [
+          "Lorsque la probabilité diagnostique se situe entre le seuil de test et le seuil de traitement, il convient de traiter immédiatement sans examen supplémentaire.",
+          0,
+          "Entre ces seuils, un examen complémentaire est généralement indiqué pour faire évoluer la probabilité et guider la décision."
+        ],
+        [
+          "L’absence d’un signe pathognomonique permet d’exclure avec certitude une maladie.",
+          0,
+          "Un signe pathognomonique, lorsqu’il est présent, oriente fortement vers une maladie ; son absence n’exclut pas nécessairement celle-ci."
+        ],
+        [
+          "La décision médicale repose sur une succession de décisions probabilistes en situation d’incertitude.",
+          1,
+          "Le médecin doit souvent choisir avec une information incomplète et réévaluer les probabilités à chaque étape."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 3",
+      "th": "Raisonnement clinique et EBM",
+      "q": "Un patient de 58 ans en situation d’obésité et souffrant d’HTA consulte aux urgences pour une douleur thoracique apparue brutalement. Le médecin envisage plusieurs diagnostics, dont un infarctus du myocarde. Parmi les propositions suivantes relatives à l’EBM, laquelle (lesquelles) est (sont) exactes ?",
+      "inv": 0,
+      "p": [
+        [
+          "Le médecin commence par la phase diagnostique qui vise à identifier la cause des symptômes du patient.",
+          1,
+          "Le temps diagnostique cherche à identifier la cause des signes et symptômes. Il précède les décisions pronostiques et thérapeutiques."
+        ],
+        [
+          "Puisque l’infarctus est un diagnostic grave, il est nécessairement le plus probable.",
+          0,
+          "La gravité et la probabilité sont deux dimensions distinctes. Un diagnostic grave doit être envisagé, sans être automatiquement le plus probable."
+        ],
+        [
+          "Si l’ECG ne montre pas de signes d’infarctus, le médecin peut exclure définitivement ce diagnostic.",
+          0,
+          "Un ECG sans signe évocateur ne suffit pas toujours à exclure un infarctus ; l’interprétation tient compte du contexte et des examens répétés ou complémentaires."
+        ],
+        [
+          "Il existe de nombreuses études qui concernent les patients polypathologiques.",
+          0,
+          "Les patients polypathologiques sont souvent sous-représentés dans les études, ce qui limite parfois l’extrapolation des résultats."
+        ],
+        [
+          "Si plusieurs études de bonne qualité recommandent un traitement, le médecin doit obligatoirement l’administrer.",
+          0,
+          "L’EBM associe les preuves scientifiques, l’expertise clinique et les valeurs/préférences du patient. La décision ne découle pas mécaniquement des études."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 3",
+      "th": "Données de santé",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exactes ?",
+      "inv": 0,
+      "p": [
+        [
+          "Les cinq qualités attendues d’une donnée sont l’exactitude, la complétude, l’actualité, la provenance et la sécurité.",
+          1,
+          "La séance énumère ces cinq qualités : donnée correcte, complète, à jour, dont l’origine est connue et qui est protégée."
+        ],
+        [
+          "Il est nécessaire de contrôler régulièrement l’identité du patient pour s’assurer que les données sont associées à la bonne personne.",
+          1,
+          "L’identitovigilance vise à éviter les erreurs d’identité et l’association d’informations ou de résultats au mauvais patient."
+        ],
+        [
+          "En Europe, le traitement des données personnelles, y compris les données de santé, est notamment encadré par le RGPD.",
+          1,
+          "Le RGPD encadre les finalités, les conditions de traitement, la conservation et les droits des personnes."
+        ],
+        [
+          "Une donnée de santé indirecte ne permet pas d’obtenir d’informations sur une personne.",
+          0,
+          "Une donnée indirecte peut permettre de déduire une information relative à l’état de santé d’une personne."
+        ],
+        [
+          "La circulation et le stockage sécurisés de l’information ne sont pas centraux puisque le patient ne voit souvent qu’un seul professionnel de santé.",
+          0,
+          "Le patient peut être suivi par plusieurs professionnels et établissements : l’échange sécurisé et la continuité de l’information sont essentiels."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 3",
+      "th": "Sécurité numérique",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exactes ?",
+      "inv": 0,
+      "p": [
+        [
+          "Une donnée erronée ne modifie pas le raisonnement médical et ne représente pas de risque pour le patient.",
+          0,
+          "Une donnée fausse peut entraîner une erreur de diagnostic ou de traitement et compromettre la sécurité du patient."
+        ],
+        [
+          "L’urbanisation d’un système informatique vise à limiter les échanges entre les domaines fonctionnels afin de renforcer la sécurité.",
+          0,
+          "L’urbanisation organise le système d’information, évite l’empilement incohérent de logiciels et facilite des échanges maîtrisés."
+        ],
+        [
+          "La sécurité des données présente un paradoxe : les données doivent rester confidentielles tout en étant partagées lorsqu’elles sont nécessaires à la prise en charge.",
+          1,
+          "La prise en charge exige la circulation de certaines informations, mais uniquement vers les personnes autorisées et dans les limites nécessaires."
+        ],
+        [
+          "Un scam peut être un faux message ou une fausse page imitant un site afin de récupérer des identifiants et mots de passe à des fins malveillantes.",
+          1,
+          "Il s’agit d’une technique frauduleuse de tromperie, souvent associée à l’hameçonnage (phishing)."
+        ],
+        [
+          "Un déni de service survient lorsqu’un serveur est submergé de requêtes et devient inaccessible.",
+          1,
+          "Une attaque par déni de service vise à saturer un service ou un serveur pour empêcher son fonctionnement normal."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 3",
+      "th": "Psychologie de la santé",
+      "q": "Parmi les propositions suivantes relatives à la psychologie de la santé, laquelle (lesquelles) est (sont) exactes ?",
+      "inv": 0,
+      "p": [
+        [
+          "La psychologie de la santé considère notamment que les individus ont des croyances sur la maladie et que celles-ci influencent leurs décisions et comportements de santé.",
+          1,
+          "Les représentations et croyances personnelles influencent la manière dont un individu interprète les symptômes et adapte ses comportements."
+        ],
+        [
+          "La théorie profane correspond à la théorie personnelle que chaque patient construit au sujet de sa maladie, parfois complémentaire ou contradictoire avec la théorie savante.",
+          1,
+          "La théorie profane est la représentation du patient ; la théorie savante correspond au savoir biomédical."
+        ],
+        [
+          "L’empathie associe la perception et la sensibilité aux états émotionnels d’autrui à une motivation à se préoccuper de son bien-être.",
+          1,
+          "L’empathie comprend une dimension de compréhension/sensibilité à l’état d’autrui et une préoccupation pour celui-ci."
+        ],
+        [
+          "La communication empathique peut favoriser la prise en charge en améliorant notamment l’adhésion du patient au traitement.",
+          1,
+          "Une relation de qualité aide le patient à exprimer ses difficultés et peut renforcer la confiance et l’adhésion."
+        ],
+        [
+          "Le processus biopsychosocial d’adaptation à la maladie, appelé processus de transition, comprend l’intention d’agir, la mise en place de stratégies d’ajustement et leur évaluation.",
+          1,
+          "Les trois étapes décrites sont la mise en place d’une intention, l’élaboration de stratégies d’ajustement et l’évaluation de ces stratégies."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 3",
+      "th": "Sémantique : peau, membres et anatomie",
+      "q": "Parmi les propositions suivantes relatives à la sémantique, laquelle (lesquelles) est (sont) exactes ?",
+      "inv": 0,
+      "p": [
+        [
+          "La racine pill- s’applique au poil.",
+          1,
+          "Pill-/pil- renvoie au poil (pilosité). La graphie exacte dépend du terme composé."
+        ],
+        [
+          "La chyromégalie désigne une hypertrophie des mains.",
+          1,
+          "Chir-/chiro- renvoie à la main et -mégalie à une augmentation de volume."
+        ],
+        [
+          "La cruralgie est une douleur au cœur.",
+          0,
+          "Crur- renvoie à la jambe ou à la région de la cuisse ; une douleur cardiaque se rapporte à cardi-."
+        ],
+        [
+          "Les radicaux mél(ol)- et -mélie renvoient aux membres.",
+          1,
+          "Mel(o)- et -mélie désignent les membres."
+        ],
+        [
+          "La racine carp- renvoie au poignet.",
+          1,
+          "Carp(o)- désigne le carpe, région anatomique du poignet."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 3",
+      "th": "Sémantique : système nerveux",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Une névralgie correspond à l’inflammation d’un nerf.",
+          0,
+          "Une névralgie est une douleur sur le trajet d’un nerf. L’inflammation d’un nerf se nomme névrite."
+        ],
+        [
+          "Un patient qui se plaint de maux de tête peut dire qu’il présente des céphalées.",
+          1,
+          "Céphalée désigne une douleur de la tête."
+        ],
+        [
+          "Une craniotomie est une intervention chirurgicale qui consiste à ouvrir la boîte crânienne.",
+          1,
+          "Crani(o)- renvoie au crâne et -tomie à une incision/ouverture."
+        ],
+        [
+          "Le radical -sthénie renvoie à la faiblesse.",
+          0,
+          "-sthénie renvoie à la force ou à la vigueur ; asthénie désigne une faiblesse ou une fatigue."
+        ],
+        [
+          "Le bulbe est une structure que l’on peut caractériser comme creusée.",
+          0,
+          "Bulbe désigne une structure renflée ou arrondie, et non une cavité creusée."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 3",
+      "th": "Sémantique : anatomie et pathologies",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Une cléidectomie est une intervention chirurgicale consistant à retirer la clavicule.",
+          1,
+          "Cléid- renvoie à la clavicule et -ectomie à l’ablation chirurgicale."
+        ],
+        [
+          "De petites formations cutanées ressemblant à des mamelons, présentes depuis la naissance sous les seins, désignent une polythélie.",
+          1,
+          "La polythélie correspond à la présence de mamelons surnuméraires."
+        ],
+        [
+          "Le périchondre est une membrane de tissu conjonctif dense qui enveloppe les cartilages.",
+          1,
+          "Le périchondre est l’enveloppe conjonctive du cartilage, sauf certaines exceptions anatomiques."
+        ],
+        [
+          "La discarthrose désigne une arthrose spécifique des disques intervertébraux, définie comme l’usure du cartilage recouvrant les extrémités osseuses.",
+          0,
+          "La discarthrose est une atteinte dégénérative des disques intervertébraux ; la définition proposée de l’arthrose par usure du cartilage articulaire ne décrit pas correctement le disque."
+        ],
+        [
+          "Une ischémie myocardique correspond à un apport sanguin insuffisant au muscle cardiaque.",
+          1,
+          "Myocard- désigne le muscle cardiaque ; l’ischémie correspond à une insuffisance d’apport sanguin."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 3",
+      "th": "Sémantique : nez, bouche et ORL",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Le préfixe nas- a donné les mots courants nasal et narine.",
+          1,
+          "Nas- renvoie au nez et se retrouve dans nasal et narine."
+        ],
+        [
+          "Un traumatisme important de la gorge peut entraîner une laryngoplégie.",
+          1,
+          "Laryngo- désigne le larynx et -plégie une paralysie. La forme de l’énoncé « larynplégie » est une graphie fautive."
+        ],
+        [
+          "La voie sublinguale permet d’éviter le premier passage hépatique en faisant fondre un médicament sous la langue.",
+          1,
+          "Une absorption sublinguale peut rejoindre la circulation générale sans passer d’abord par le foie."
+        ],
+        [
+          "Amygdal- fait référence à un organe dont la forme évoque une amande.",
+          1,
+          "Amygdal- vient du grec désignant l’amande et sert notamment à nommer les amygdales."
+        ],
+        [
+          "Palatoplastie et ouranoplastie désignent la même chirurgie du palais.",
+          1,
+          "Palat(o)- et ouran(o)- peuvent désigner le palais ; -plastie désigne une réparation chirurgicale."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 3",
+      "th": "Sémantique : vocabulaire sensoriel",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Le mot molaire est lié à l’idée de meule ou de pierre servant à broyer les aliments.",
+          1,
+          "Molaire vient de la notion de meule : les molaires assurent le broyage des aliments."
+        ],
+        [
+          "Gloss- et labi- veulent dire la même chose.",
+          0,
+          "Gloss- désigne la langue ; labi- désigne les lèvres."
+        ],
+        [
+          "Cheil- et ling- veulent dire la même chose.",
+          0,
+          "Cheil- désigne les lèvres ; ling- désigne la langue."
+        ],
+        [
+          "Accou- et audi- désignent la même chose, à savoir l’audition.",
+          1,
+          "Accou-/acou- et audi- renvoient à l’ouïe ou à l’audition."
+        ],
+        [
+          "« Inciser » signifie pratiquer une incision ou couper ; le terme peut donc remplacer « couper » dans certains contextes.",
+          1,
+          "Inciser signifie faire une coupure, généralement précise ou volontaire."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 3",
+      "th": "Sémantique : appareil respiratoire et circulatoire",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "L’hémoptysie désigne un rejet de sang provenant du tube digestif.",
+          0,
+          "L’hémoptysie est l’expectoration de sang provenant des voies respiratoires ; le sang vomi d’origine digestive est une hématémèse."
+        ],
+        [
+          "L’hypoxémie désigne une diminution de l’oxygène dans les tissus.",
+          0,
+          "L’hypoxémie est une diminution de l’oxygène dans le sang ; l’hypoxie concerne les tissus."
+        ],
+        [
+          "La phlébectasie correspond à une inflammation des veines.",
+          0,
+          "Phlébectasie désigne une dilatation veineuse ; l’inflammation d’une veine est une phlébite."
+        ],
+        [
+          "L’hématémèse désigne un vomissement de sang.",
+          1,
+          "Hématémèse : rejet de sang par vomissement, généralement d’origine digestive."
+        ],
+        [
+          "Le pneumothorax correspond à une présence d’air dans la cavité pleurale.",
+          1,
+          "Pneumo- renvoie à l’air et thorax à la région thoracique ; le pneumothorax est la présence d’air dans la cavité pleurale."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 3",
+      "th": "Sémantique : reproduction et appareil urinaire",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Une hémoptysie est un vomissement de sang provenant du tube digestif.",
+          0,
+          "L’hémoptysie est une expectoration de sang d’origine respiratoire ; l’hématémèse est un vomissement de sang d’origine digestive."
+        ],
+        [
+          "Le suffixe -par signifie être enceinte.",
+          0,
+          "Dans primipare/multipare, -pare renvoie au fait d’avoir accouché, non au simple fait d’être enceinte (gestation)."
+        ],
+        [
+          "L’anthropologie est l’étude de l’homme au sens du sexe masculin uniquement.",
+          0,
+          "Anthrop(o)- renvoie à l’être humain ou à l’humanité, sans limiter au sexe masculin."
+        ],
+        [
+          "Le radical burs signifie testicule.",
+          0,
+          "Burs- renvoie à une bourse ou à un sac ; le testicule est notamment désigné par orchid(o)- ou testicul-."
+        ],
+        [
+          "Une cystocèle signifie une hernie ou un prolapsus de la vessie.",
+          1,
+          "Cyst(o)- désigne la vessie et -cèle une hernie/protrusion."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 4",
+      "th": "Données de santé et sécurité",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "La provenance est le fait de savoir qui a produit les données.",
+          1,
+          "La provenance renseigne l’origine de la donnée et permet notamment d’identifier son producteur."
+        ],
+        [
+          "L’envoi d’un compte rendu à un confrère identifié par messagerie sécurisée de santé (MSSanté) relève de l’échange de données.",
+          1,
+          "L’échange correspond à la transmission d’une information entre acteurs ou systèmes."
+        ],
+        [
+          "Le NIR est rattaché à des traits d’identité (nom, prénoms, date de naissance, sexe et code géographique) : il s’agit de la quantification.",
+          0,
+          "Le NIR contribue à l’identification d’une personne ; la quantification concerne une mesure ou un dénombrement, pas le rapprochement de traits d’identité."
+        ],
+        [
+          "La conservation de données de santé sur CD dispense l’établissement des contraintes de sécurité physique, contrairement au dossier papier.",
+          0,
+          "Un support numérique doit aussi être protégé physiquement contre le vol, la perte, l’incendie, la détérioration et les accès non autorisés."
+        ],
+        [
+          "L’humain constitue une des grandes failles de sécurité des systèmes d’information.",
+          1,
+          "Les erreurs, les mots de passe partagés, les clics sur des liens frauduleux et les mauvaises pratiques peuvent compromettre la sécurité."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 4",
+      "th": "Identification et urbanisation du SI",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Le RPPS permet d’identifier les patients : c’est un code unique.",
+          0,
+          "Le RPPS identifie les professionnels intervenant dans le système de santé ; il ne s’agit pas de l’identifiant des patients."
+        ],
+        [
+          "Le NIR sert à identifier les praticiens médicaux et leurs professions.",
+          0,
+          "Le NIR est le numéro d’inscription au répertoire des personnes physiques, associé aux personnes assurées ; l’identification des professionnels s’appuie notamment sur le RPPS."
+        ],
+        [
+          "L’un des enjeux de l’urbanisation du système d’information est de limiter l’empilement des logiciels.",
+          1,
+          "L’urbanisation vise à organiser le système d’information de manière cohérente et à éviter la multiplication non maîtrisée d’applications."
+        ],
+        [
+          "La Carte de Professionnel de Santé (CPS) atteste uniquement l’identité civile du soignant, indépendamment de son lieu d’exercice.",
+          0,
+          "La CPS sert à identifier et authentifier le professionnel de santé et comporte des informations professionnelles ; elle ne se limite pas à l’identité civile."
+        ],
+        [
+          "La gestion des stocks de pharmacie et de la restauration hospitalière relève des processus de pilotage.",
+          0,
+          "Ces activités relèvent plutôt des processus de soutien ou de support. Le pilotage porte sur la stratégie, la gouvernance et le suivi de l’organisation."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 4",
+      "th": "Dossier médical et réutilisation des données",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "CRUD signifie create, restore, update, delete.",
+          0,
+          "CRUD signifie Create, Read, Update, Delete : créer, lire, mettre à jour et supprimer."
+        ],
+        [
+          "Le dossier médical est défini par le Code de la santé privée (CSP).",
+          0,
+          "CSP signifie Code de la santé publique, et non Code de la santé privée."
+        ],
+        [
+          "Un médecin qui part à la retraite peut transmettre le dossier médical d’un patient dans les conditions applicables, notamment avec l’accord du patient.",
+          1,
+          "La continuité de la prise en charge peut nécessiter la transmission du dossier au successeur, en respectant les règles de confidentialité et les droits du patient."
+        ],
+        [
+          "L’utilisation secondaire d’un dossier médical peut concerner la recherche.",
+          1,
+          "Une utilisation secondaire réutilise des données initialement recueillies pour les soins, notamment à des fins de recherche ou de pilotage."
+        ],
+        [
+          "Le SNDS est utilisé uniquement à l’échelle locale par un hôpital.",
+          0,
+          "Le SNDS est un système national de données de santé ; un entrepôt de données de santé (EDS) peut, lui, être propre à un établissement."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 4",
+      "th": "Recherche sur données et télésanté",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Les données agrégées présentent peu de risques et sont automatiquement en libre accès, sauf en cas de droit d’auteur.",
+          0,
+          "L’agrégation réduit généralement le risque de réidentification, mais ne rend pas automatiquement les données publiques ou librement accessibles."
+        ],
+        [
+          "Pour demander un avis extérieur concernant un patient, il n’est jamais nécessaire d’obtenir son accord au préalable.",
+          0,
+          "Le patient doit être informé et son consentement est requis dans les situations de télésanté/téléexpertise conformément au cadre applicable."
+        ],
+        [
+          "Les recherches RNIPH portent notamment sur des données déjà recueillies et ne nécessitent pas d’intervention sur la personne humaine.",
+          1,
+          "RNIPH signifie recherche n’impliquant pas la personne humaine ; les recherches sur données réutilisent des informations sans intervention sur les participants."
+        ],
+        [
+          "Une étude commerciale sur des données de santé ne peut se faire qu’en opt-in.",
+          0,
+          "Le régime applicable dépend de la nature du traitement et du cadre de recherche ; l’énoncé présente une règle absolue qui n’est pas valable pour tous les cas."
+        ],
+        [
+          "Les cinq cadres de télésanté sont nécessairement téléconsultation, téléexpertise, télésurveillance médicale, téléassistance médicale et téléthérapie.",
+          0,
+          "La liste légale des activités de télésanté ne se formule pas comme cela : elle comprend notamment téléconsultation, téléexpertise, télésurveillance et téléassistance médicale ; le cinquième item de l’énoncé est à vérifier selon le vocabulaire exact retenu par le cours."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 4",
+      "th": "Numérique en santé et EBM",
+      "q": "Parmi les propositions suivantes relatives au numérique en santé, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Plus une information a une grande visibilité, plus elle est valide scientifiquement.",
+          0,
+          "La visibilité ou la viralité ne constitue pas un critère de validité scientifique ; il faut examiner la source, la méthode et les preuves."
+        ],
+        [
+          "La prise en compte des valeurs et préférences du patient est l’un des trois piliers de l’EBM.",
+          1,
+          "L’EBM combine les meilleures données scientifiques disponibles, l’expertise clinique et les valeurs/préférences du patient."
+        ],
+        [
+          "Partager une information erronée provenant d’une source non fiable sans chercher à tromper son audience est un exemple de mésinformation.",
+          1,
+          "La mésinformation est une information fausse ou inexacte transmise sans intention délibérée de tromper."
+        ],
+        [
+          "Les informations apprises aujourd’hui resteront forcément valables dans vingt ans ; il n’est donc pas nécessaire de mettre à jour ses connaissances.",
+          0,
+          "Les connaissances médicales évoluent et exigent une formation continue."
+        ],
+        [
+          "La mésinformation consiste à transmettre volontairement des propos trompeurs avec une intention malveillante.",
+          0,
+          "La transmission volontaire et intentionnelle de fausses informations relève de la désinformation."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 4",
+      "th": "Numérique en santé et niveaux de preuve",
+      "q": "Parmi les propositions suivantes relatives au numérique en santé, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Dans la pyramide des preuves, les études cas-témoins sont les études les plus fiables.",
+          0,
+          "Les études cas-témoins sont observationnelles et présentent généralement un niveau de preuve inférieur aux essais contrôlés randomisés et aux synthèses de qualité."
+        ],
+        [
+          "Dans une étude observationnelle, le chercheur peut imposer une intervention auprès du patient.",
+          0,
+          "Dans une étude observationnelle, le chercheur observe les données ou événements sans attribuer l’intervention étudiée."
+        ],
+        [
+          "Les essais contrôlés randomisés sont réalisés uniquement en simple aveugle.",
+          0,
+          "Ils peuvent être en simple aveugle, double aveugle ou ouverts selon le protocole ; ils ne sont pas limités au simple aveugle."
+        ],
+        [
+          "Les séries de cas ont un faible niveau de preuve et se situent à la base de la pyramide des preuves.",
+          1,
+          "Les séries de cas sont descriptives et ne comportent généralement pas de groupe comparateur ; leur niveau de preuve est faible."
+        ],
+        [
+          "Une bonne étude est nécessairement une étude qui ne présente aucun biais.",
+          0,
+          "Aucune étude n’est totalement exempte de biais. Une bonne étude identifie, limite et discute les biais potentiels."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 4",
+      "th": "Interopérabilité et cadre réglementaire",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "L’interopérabilité sémantique permet de garantir que deux logiciels attribuent le même sens à une donnée médicale échangée.",
+          1,
+          "L’interopérabilité sémantique vise à préserver le sens de l’information lors des échanges entre systèmes."
+        ],
+        [
+          "La nomenclature CCAM permet de coder les différentes pathologies rencontrées chez un patient.",
+          0,
+          "La CCAM sert à coder les actes médicaux. Les maladies sont notamment classées avec la CIM."
+        ],
+        [
+          "Le RGPD encadre notamment les finalités de collecte, le traitement et le stockage des données personnelles de santé.",
+          1,
+          "Le RGPD encadre le traitement des données personnelles, dont les données de santé, et protège les droits des personnes."
+        ],
+        [
+          "La PGSSI-S définit un cadre de référence concernant les pratiques de sécurité des systèmes d’information en santé.",
+          1,
+          "La Politique générale de sécurité des systèmes d’information de santé fixe des exigences et recommandations de sécurité."
+        ],
+        [
+          "La prescription numérique garantit l’absence de falsification des ordonnances et empêche toute fraude médicamenteuse.",
+          0,
+          "La prescription numérique améliore la traçabilité et la sécurisation, mais ne supprime pas tous les risques de fraude."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 4",
+      "th": "Mon Espace Santé, EDS et SNDS",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Mon Espace Santé permet au patient de stocker et de partager des documents médicaux avec certains professionnels de santé.",
+          1,
+          "Mon Espace Santé comprend notamment le dossier médical partagé et une messagerie sécurisée ; le patient peut gérer les accès dans le cadre prévu."
+        ],
+        [
+          "Les entrepôts de données de santé ont uniquement pour objectif le suivi médical individuel des patients.",
+          0,
+          "Les EDS peuvent servir à des usages secondaires, notamment la recherche et le pilotage de l’activité hospitalière."
+        ],
+        [
+          "La pseudonymisation garantit qu’il est impossible de retrouver l’identité d’un patient à partir de ses données.",
+          0,
+          "La pseudonymisation remplace les identifiants directs mais une réidentification reste possible avec des informations complémentaires ou une clé."
+        ],
+        [
+          "Les données du SNDS peuvent être utilisées à des fins de recherche et de pilotage.",
+          1,
+          "Le SNDS permet des analyses à l’échelle nationale, notamment pour la recherche en santé et le pilotage des politiques de santé."
+        ],
+        [
+          "L’e-réputation correspond à l’image d’une personne construite à partir des informations accessibles sur Internet.",
+          1,
+          "L’e-réputation est l’image numérique résultant des informations et traces disponibles en ligne."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 4",
+      "th": "Sécurité des systèmes d’information",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "La confidentialité garantit que seules les personnes autorisées peuvent consulter une information.",
+          1,
+          "La confidentialité limite l’accès aux personnes ou systèmes disposant des droits nécessaires."
+        ],
+        [
+          "L’intégrité garantit que les données de santé restent accessibles à tout moment.",
+          0,
+          "L’intégrité vise à préserver l’exactitude et l’absence de modification non autorisée ; la disponibilité concerne l’accès au moment nécessaire."
+        ],
+        [
+          "La sécurité physique comprend la protection des serveurs contre les incendies et les pannes électriques.",
+          1,
+          "La sécurité physique protège les équipements et locaux contre les sinistres, les intrusions et les défaillances matérielles."
+        ],
+        [
+          "L’authentification permet de vérifier qu’un utilisateur est bien celui qu’il prétend être.",
+          1,
+          "L’authentification vérifie l’identité annoncée par l’utilisateur, par exemple au moyen d’une CPS ou d’un autre mécanisme sécurisé."
+        ],
+        [
+          "La non-répudiation garantit qu’une information n’a pas été modifiée sans autorisation.",
+          0,
+          "L’absence de modification non autorisée relève de l’intégrité. La non-répudiation vise à empêcher qu’un acteur nie une action ou une transmission qu’il a effectuée."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 4",
+      "th": "Recherche d’information et tests diagnostiques",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Une étude observationnelle implique nécessairement une intervention du chercheur sur la prise en charge des patients.",
+          0,
+          "L’étude observationnelle observe sans attribuer l’intervention étudiée."
+        ],
+        [
+          "La randomisation répartit les participants de façon aléatoire entre différents groupes afin de limiter certains biais.",
+          1,
+          "La répartition aléatoire aide à équilibrer les facteurs connus et inconnus entre les groupes."
+        ],
+        [
+          "Une association statistique entre deux variables suffit à démontrer un lien de causalité.",
+          0,
+          "Une association peut être liée au hasard, à un biais ou à un facteur de confusion ; elle ne démontre pas à elle seule une causalité."
+        ],
+        [
+          "La sensibilité d’un test correspond à sa capacité à identifier correctement les personnes malades.",
+          1,
+          "La sensibilité mesure la proportion de personnes malades ayant un test positif."
+        ],
+        [
+          "La valeur prédictive positive d’un test peut varier selon la fréquence de la maladie dans la population étudiée.",
+          1,
+          "La VPP dépend notamment de la prévalence : elle tend à augmenter lorsque la maladie est plus fréquente."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 4",
+      "th": "Recherche d’information en santé",
+      "q": "Parmi les propositions suivantes concernant la recherche d’informations en santé, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "MEDLINE est une base de données bibliographiques de référence en santé.",
+          1,
+          "MEDLINE est une grande base bibliographique biomédicale, accessible notamment via PubMed."
+        ],
+        [
+          "La formulation d’une question adressée à une IA ne peut pas influencer la pertinence de sa réponse.",
+          0,
+          "La précision et le contexte du prompt influencent la réponse ; il faut également vérifier les sources et les résultats."
+        ],
+        [
+          "Une équation de recherche associe plusieurs termes pour obtenir des résultats pertinents.",
+          1,
+          "Une équation combine des mots-clés et opérateurs de recherche (AND, OR, NOT) pour cibler les résultats."
+        ],
+        [
+          "Les sociétés savantes proposent des synthèses et recommandations pour la prise en charge des patients.",
+          1,
+          "Les sociétés savantes élaborent ou diffusent des recommandations fondées sur les connaissances disponibles."
+        ],
+        [
+          "Une information fréquemment citée est forcément fiable, à jour et vérifiée.",
+          0,
+          "La fréquence des citations ou partages ne garantit ni la qualité méthodologique, ni l’actualité, ni la fiabilité."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 4",
+      "th": "Dispositifs médicaux",
+      "q": "Parmi les propositions suivantes concernant les dispositifs médicaux, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "La finalité médicale d’un dispositif médical est déterminée par son fabricant.",
+          1,
+          "La destination ou finalité prévue du dispositif est définie par le fabricant dans les informations qui accompagnent le produit."
+        ],
+        [
+          "L’action principale d’un dispositif médical repose sur une action pharmacologique, immunologique ou métabolique.",
+          0,
+          "Un dispositif médical n’exerce pas son action principale par un mécanisme pharmacologique, immunologique ou métabolique ; cela distingue notamment le médicament."
+        ],
+        [
+          "Les dispositifs médicaux peuvent être utilisés pour le diagnostic ou le suivi d’une maladie, mais pas pour la prévention.",
+          0,
+          "Les dispositifs médicaux peuvent aussi avoir une finalité de prévention, selon la destination prévue par le fabricant."
+        ],
+        [
+          "Les dispositifs médicaux sont répartis en quatre classes I, IIa, IIb et IV, la classe IV correspondant au risque le plus élevé.",
+          0,
+          "La classification européenne usuelle comporte les classes I, IIa, IIb et III ; la classe III correspond au risque le plus élevé."
+        ],
+        [
+          "Le marquage CE atteste de la conformité réglementaire d’un dispositif médical aux exigences européennes et intervient dans sa mise sur le marché.",
+          1,
+          "Le marquage CE indique que les exigences réglementaires applicables ont été satisfaites, selon la procédure prévue pour le dispositif."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 4",
+      "th": "Télésanté",
+      "q": "Parmi les propositions suivantes concernant la télésanté, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "La téléconsultation permet à un patient de consulter un médecin à distance.",
+          1,
+          "La téléconsultation est une consultation à distance entre un patient et un professionnel médical."
+        ],
+        [
+          "La téléexpertise consiste à analyser et interpréter à distance les données issues d’un dispositif utilisé par le patient.",
+          0,
+          "La téléexpertise permet à un professionnel médical de solliciter à distance l’avis d’un ou plusieurs confrères sur la situation d’un patient. L’analyse de données transmises par un dispositif relève plutôt de la télésurveillance."
+        ],
+        [
+          "La télésurveillance consiste à se renseigner à distance sur les nouvelles recommandations de la HAS.",
+          0,
+          "La télésurveillance médicale consiste à interpréter à distance des données de santé du patient afin de suivre son état et adapter la prise en charge."
+        ],
+        [
+          "Le consentement du patient n’est pas essentiel pour une prise en charge à distance.",
+          0,
+          "Le patient doit être informé et consentir à l’acte de télésanté ; le recours à distance doit être adapté à sa situation."
+        ],
+        [
+          "La télésanté peut entraîner des inégalités d’accès aux soins en raison de la fracture numérique, du handicap ou de difficultés financières.",
+          1,
+          "L’accès aux équipements, à Internet, aux compétences numériques et à des interfaces accessibles peut conditionner la possibilité de bénéficier des actes à distance."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 4",
+      "th": "Addictions",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "L’addiction se caractérise par une impossibilité répétée de contrôler un comportement malgré la connaissance de ses conséquences négatives.",
+          1,
+          "La perte de contrôle et la poursuite du comportement malgré les conséquences négatives sont des caractéristiques centrales de l’addiction."
+        ],
+        [
+          "Chez un sujet addict, le système de récompense fonctionne normalement, mais le cortex augmente volontairement la recherche de plaisir.",
+          0,
+          "L’addiction implique des modifications des circuits cérébraux de récompense, de motivation et de contrôle ; elle ne se résume pas à une recherche volontaire de plaisir."
+        ],
+        [
+          "Le craving correspond à une envie irrépressible de consommer une substance et peut être associé à une dépendance psychique.",
+          1,
+          "Le craving est une envie intense et difficile à contrôler de consommer ou de reproduire le comportement."
+        ],
+        [
+          "L’usage nocif implique nécessairement une dépendance physique ou psychique avec un syndrome de sevrage.",
+          0,
+          "Un usage nocif peut entraîner des dommages sans qu’une dépendance ou un syndrome de sevrage soit nécessairement présent."
+        ],
+        [
+          "L’addiction est une maladie d’étiologie biopsychosociale, résultant de l’interaction entre l’individu, le produit et son environnement.",
+          1,
+          "Le modèle biopsychosocial prend en compte les facteurs individuels, liés au produit ou comportement, et environnementaux."
+        ]
+      ]
+    },
+    {
+      "s": "Séance 4",
+      "th": "Handicap et compensation",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Les deux seules déficiences reconnues pour admettre un handicap sont la déficience mentale et la déficience physique.",
+          0,
+          "Les déficiences peuvent être motrices, sensorielles, psychiques, intellectuelles, cognitives ou liées à d’autres fonctions."
+        ],
+        [
+          "La déficience et la limitation d’activité désignent la même chose : les difficultés rencontrées dans la vie quotidienne.",
+          0,
+          "La déficience concerne une altération d’une fonction ou structure ; la limitation d’activité concerne les difficultés à réaliser certaines activités."
+        ],
+        [
+          "La CDAPH accueille et accompagne les personnes handicapées dans leurs démarches, tandis que la MDPH prend les décisions concernant leurs droits et prestations.",
+          0,
+          "Les rôles sont inversés : la MDPH accueille et accompagne ; la CDAPH prend les décisions relatives aux droits et prestations."
+        ],
+        [
+          "La RQTH reconnaît la qualité de travailleur handicapé, tandis que l’AAH est une allocation destinée aux adultes handicapés sous certaines conditions.",
+          1,
+          "La RQTH concerne la reconnaissance du statut de travailleur handicapé ; l’AAH est une prestation sous conditions."
+        ],
+        [
+          "La compensation du handicap concerne seulement les aides financières.",
+          0,
+          "La compensation peut inclure des aides humaines, techniques, animalières, des aménagements et des aides financières."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Illness, disease, sickness",
+      "q": "Une femme de 45 ans consulte pour des douleurs diffuses et une fatigue persistante qui l’empêchent de travailler normalement. Aucun dysfonctionnement biologique précis n’a été identifié. Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "La souffrance ressentie par la patiente relève de l’illness, même en l’absence de disease objectivée.",
+          1,
+          "L’illness correspond à l’expérience vécue de la maladie : souffrance, gêne ou restriction de liberté, même sans dysfonctionnement biologique identifié."
+        ],
+        [
+          "L’absence de dysfonctionnement biologique identifié permet d’affirmer que cette patiente ne présente aucune maladie, quelle que soit la conception adoptée.",
+          0,
+          "L’absence de disease identifiée n’annule pas la souffrance vécue (illness) ni ses conséquences sociales éventuelles (sickness)."
+        ],
+        [
+          "L’intensité de la douleur constitue un fait biologique objectif, tandis que la mesure de la glycémie relève d’un jugement de valeur.",
+          0,
+          "La douleur ressentie est une expérience subjective ; une mesure de glycémie constitue une donnée objectivable."
+        ],
+        [
+          "La reconnaissance de son incapacité à travailler et l’attribution d’un arrêt de travail illustrent la dimension sociale de la maladie, appelée sickness.",
+          1,
+          "La sickness correspond à la reconnaissance sociale du statut de malade et à ses conséquences, par exemple l’arrêt de travail."
+        ],
+        [
+          "Le médecin doit tenir compte de la souffrance et des limitations de la patiente même sans disease identifiée.",
+          1,
+          "La distinction illness/disease a des conséquences pratiques : l’absence de cause biologique identifiée n’autorise pas à négliger la souffrance et les limitations."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Illness, disease, sickness",
+      "q": "Quel couple de notions distingue le fait de se sentir malade et celui d’être reconnu comme malade dans la société ?",
+      "inv": 0,
+      "p": [
+        [
+          "Disease et sickness",
+          0,
+          "Disease désigne le dysfonctionnement biologique ; sickness la dimension sociale. Le vécu subjectif est illness."
+        ],
+        [
+          "Illness et disease",
+          0,
+          "Ce couple distingue le vécu subjectif et le dysfonctionnement biologique, mais pas le statut social."
+        ],
+        [
+          "Sickness et malady",
+          0,
+          "Ce couple ne correspond pas à la distinction demandée dans le modèle illness/disease/sickness."
+        ],
+        [
+          "Illness et sickness",
+          1,
+          "Illness = se sentir malade ; sickness = être considéré/reconnu comme malade dans la société."
+        ],
+        [
+          "Malady et disease",
+          0,
+          "Disease désigne le dysfonctionnement biologique ; malady n’est pas le terme attendu pour la dimension sociale."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Médicalisation et pathologisation",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Les troubles alimentaires peuvent entrer dans le phénomène de pathologisation.",
+          1,
+          "Les troubles alimentaires peuvent être reconnus comme des pathologies et faire l’objet d’une prise en charge médicale."
+        ],
+        [
+          "La pathologisation est un processus social.",
+          1,
+          "La qualification d’un phénomène comme pathologique dépend aussi de normes, de valeurs et du contexte social et historique."
+        ],
+        [
+          "Médicaliser un phénomène revient nécessairement à lui attribuer une cause biologique, sans le considérer comme pathologique.",
+          0,
+          "La médicalisation correspond à l’entrée dans le champ médical ; elle n’implique pas nécessairement une cause biologique et se distingue de la pathologisation."
+        ],
+        [
+          "Une application d’IA annonce un probable trouble du sommeil à partir de quelques nuits agitées : cela peut constituer un exemple de pathologisation excessive.",
+          1,
+          "Attribuer trop rapidement un statut pathologique à des variations ou données limitées peut étendre abusivement le champ de la maladie."
+        ],
+        [
+          "Le normativisme considère que l’expérience vécue et la souffrance peuvent compter pour déterminer si un individu est malade.",
+          1,
+          "Le normativisme accorde une place centrale aux valeurs et à l’expérience vécue, et ne réduit pas la maladie à un fait biologique."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Courants éthiques",
+      "q": "Une maternité ferme sa salle d’accouchement devenue non conforme aux normes de sécurité et redirige les accouchements vers des structures mieux équipées, tout en maintenant ses consultations de suivi. Quel courant éthique justifie principalement cette organisation ?",
+      "inv": 0,
+      "p": [
+        [
+          "L’éthique conséquentialiste, car l’action est évaluée en fonction de ses conséquences, ici la sécurité et les résultats attendus.",
+          1,
+          "Le conséquentialisme évalue la moralité d’une action d’après ses effets. La réduction du risque pour les patientes constitue ici la conséquence recherchée."
+        ],
+        [
+          "L’éthique de la vertu, car la direction trouve le juste milieu entre le budget et la sécurité.",
+          0,
+          "Le juste milieu renvoie à l’éthique de la vertu, mais l’argument central de l’énoncé porte sur les conséquences attendues de l’organisation."
+        ],
+        [
+          "La phronèsis, car la direction applique une règle valable en toute circonstance.",
+          0,
+          "La phronèsis est une sagesse pratique qui adapte le jugement à la singularité d’une situation ; elle ne consiste pas à appliquer mécaniquement une règle universelle."
+        ],
+        [
+          "Le conséquentialisme, parce que la perte d’emploi du personnel est une conséquence négative à prendre en compte.",
+          1,
+          "Les conséquences négatives, y compris sociales et professionnelles, doivent aussi être prises en compte dans une analyse conséquentialiste. Elles ne suffisent toutefois pas à elles seules à justifier la fermeture."
+        ],
+        [
+          "Le conséquentialisme, parce que le directeur est moralement bon dans son intention de faire le bien du patient.",
+          0,
+          "La qualité morale de la personne ou de son intention relève davantage d’une éthique de la vertu ou du devoir ; le conséquentialisme s’attache aux effets de l’action."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Morale, éthique et droit",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Pour Habermas, une discussion éthique vise avant tout la recherche d’un compromis entre les parties.",
+          0,
+          "L’éthique de la discussion vise un consensus issu d’un échange libre et sincère, plutôt qu’un compromis où chacun abandonne une partie de ses positions."
+        ],
+        [
+          "L’éthique examine si les règles juridiques sont justes et légitimes.",
+          1,
+          "L’éthique permet une réflexion critique sur le droit et sur la légitimité des règles."
+        ],
+        [
+          "Il est toujours possible de sanctionner juridiquement un acte immoral.",
+          0,
+          "Un acte peut être jugé immoral sans être interdit par le droit ; les sanctions juridiques nécessitent une base légale."
+        ],
+        [
+          "Selon l’éthique de la vertu, la prudence traduit la notion aristotélicienne de phronèsis.",
+          1,
+          "La phronèsis correspond à la prudence ou sagesse pratique permettant d’adapter le jugement à la situation."
+        ],
+        [
+          "Aristote est un pionnier de l’éthique déontologique.",
+          0,
+          "Aristote est associé à l’éthique de la vertu ; l’éthique déontologique est notamment associée à Kant."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Courants éthiques",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Ne pas fouiller dans les affaires de quelqu’un relève d’une règle morale.",
+          1,
+          "Il s’agit d’une règle de conduite et de respect d’autrui ; elle relève de la morale."
+        ],
+        [
+          "La phronèsis est un principe de l’éthique conséquentialiste de Kant.",
+          0,
+          "La phronèsis appartient à l’éthique de la vertu d’Aristote. Kant est associé à l’éthique déontologique, non au conséquentialisme."
+        ],
+        [
+          "Un médecin expose honnêtement les bénéfices et risques, écoute la patiente sans pression hiérarchique et cherche un accord avec elle : cette situation respecte les principes de l’éthique de la discussion.",
+          1,
+          "La sincérité et la symétrie de parole sont des conditions centrales de la discussion éthique."
+        ],
+        [
+          "L’éthique ne contribue pas à transformer le droit car elle relève de réflexions personnelles sans influence sur les règles juridiques.",
+          0,
+          "Les réflexions éthiques collectives peuvent inspirer et faire évoluer le droit, notamment en matière de bioéthique et de droits des patients."
+        ],
+        [
+          "Le principlisme est un syncrétisme athéorique, ce qui peut constituer un avantage pratique de cette approche.",
+          1,
+          "Le principlisme combine plusieurs principes sans exiger l’adhésion à une théorie philosophique unique ; cela le rend opérationnel, même si cette absence de fondement théorique peut aussi être discutée."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Principlisme",
+      "q": "Le principlisme comporte quatre grands principes. Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Bienfaisance.",
+          1,
+          "La bienfaisance consiste à agir dans l’intérêt du patient et à rechercher son bien."
+        ],
+        [
+          "Justice.",
+          1,
+          "La justice implique notamment l’équité dans l’accès et la répartition des soins."
+        ],
+        [
+          "Sincérité.",
+          0,
+          "La sincérité est importante dans la relation de soin et dans la discussion éthique, mais elle ne fait pas partie des quatre principes fondamentaux du principlisme."
+        ],
+        [
+          "Autonomie.",
+          1,
+          "Le respect de l’autonomie impose de prendre en compte les choix libres et éclairés du patient."
+        ],
+        [
+          "Non-malfaisance.",
+          1,
+          "La non-malfaisance impose de ne pas nuire et de limiter les risques évitables."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Éthique de la discussion — Habermas",
+      "q": "Dans l’éthique procédurale d’Habermas, la discussion est centrale et soumise à des règles. Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "La légalité de la discussion est une règle constitutive de l’éthique de la discussion.",
+          0,
+          "Les exigences centrales portent notamment sur la sincérité et la symétrie de parole ; la légalité ne correspond pas à l’une des règles visées ici."
+        ],
+        [
+          "La bienveillance de la discussion est une règle formelle indispensable.",
+          0,
+          "La bienveillance peut favoriser un échange respectueux, mais ce n’est pas l’exigence formelle testée ici."
+        ],
+        [
+          "La symétrie de parole est une condition de la discussion.",
+          1,
+          "Les participants doivent pouvoir prendre la parole et présenter leurs arguments sans hiérarchie qui impose une position."
+        ],
+        [
+          "La sincérité de la discussion est une condition de la discussion.",
+          1,
+          "Les participants doivent s’exprimer sincèrement, sans chercher à tromper les autres."
+        ],
+        [
+          "La discussion doit obligatoirement concerner un sujet médical.",
+          0,
+          "L’éthique de la discussion est une méthode générale de délibération ; elle ne se limite pas au domaine médical."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Secret médical",
+      "q": "Le Dr X reçoit plusieurs patients. Parmi les propositions suivantes relatives au secret médical, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Le médecin peut limiter les informations transmises à un patient s’il estime que leur révélation risque de le fragiliser psychologiquement.",
+          0,
+          "Le patient a droit à une information claire et adaptée. Une limitation ne peut pas être décidée librement sur la seule appréciation de sa fragilité psychologique ; des exceptions légales ou situations particulières sont encadrées."
+        ],
+        [
+          "Le secret médical prend fin automatiquement au décès du patient.",
+          0,
+          "Le secret persiste après le décès. Des informations limitées peuvent être communiquées aux ayants droit pour certains motifs prévus par la loi."
+        ],
+        [
+          "Un médecin doit prévenir les parents d’un patient mineur qui évoque une consommation de cannabis parce que cette consommation est illégale.",
+          0,
+          "La minorité ou le caractère illicite de la consommation n’entraîne pas automatiquement une levée du secret. Les règles relatives aux mineurs et aux soins confidentiels doivent être appliquées."
+        ],
+        [
+          "Une information sur une relation extraconjugale n’est pas couverte par le secret si le patient ne l’a pas explicitement formulée.",
+          0,
+          "Le secret couvre aussi les informations que le médecin a vues, entendues ou comprises dans l’exercice de ses fonctions."
+        ],
+        [
+          "Le médecin doit déclarer les maladies à déclaration obligatoire dans les conditions prévues par la loi, sans que l’accord du patient soit requis.",
+          1,
+          "La déclaration obligatoire constitue une dérogation légale au secret médical, limitée aux informations et destinataires prévus."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Secret médical",
+      "q": "Parmi les propositions suivantes relatives au secret médical, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Le secret médical apparaît pour la première fois dans le serment d’Hippocrate et avait pour unique objectif de protéger l’intimité du patient.",
+          0,
+          "Le secret est ancien, mais le présenter comme apparu pour la première fois dans le serment et comme ayant un objectif unique est réducteur : il protège aussi la confiance et la relation de soin."
+        ],
+        [
+          "Le secret médical est une obligation pour le médecin et un droit pour le patient.",
+          1,
+          "Le professionnel est tenu au secret ; le patient bénéficie de la protection de ses informations personnelles."
+        ],
+        [
+          "La violation du secret médical entraîne une sanction disciplinaire de l’Ordre et une sanction administrative par le tribunal.",
+          0,
+          "La violation peut entraîner une sanction disciplinaire et une sanction pénale. Le tribunal pénal ne prononce pas une « sanction administrative »."
+        ],
+        [
+          "Le secret médical est un pilier de la relation médecin-patient car il favorise la confiance et l’implication du patient dans sa prise en charge.",
+          1,
+          "La garantie de confidentialité facilite une communication sincère, indispensable au diagnostic et au suivi."
+        ],
+        [
+          "Un médecin témoin d’une bagarre pendant ses congés peut témoigner des faits vus en tant que simple témoin, s’ils ne relèvent pas d’informations reçues dans le cadre des soins.",
+          1,
+          "Le secret couvre les informations connues dans l’exercice professionnel. Un médecin qui est simple témoin d’un fait dans sa vie privée n’est pas tenu au secret sur ce qu’il a vu comme citoyen."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Secret médical",
+      "q": "Parmi les propositions suivantes relatives au secret médical, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Un patient dont le pronostic vital est engagé peut s’opposer à ce que le médecin communique des informations sur son état de santé à ses proches.",
+          1,
+          "Le patient peut s’opposer à la communication d’informations à ses proches ; le pronostic vital engagé ne supprime pas automatiquement ce droit."
+        ],
+        [
+          "Si les parents ne déclarent pas la naissance de leur enfant, la loi permet au médecin ou à la personne ayant assisté à l’accouchement d’effectuer la déclaration.",
+          1,
+          "La déclaration de naissance peut être effectuée par les personnes désignées par le Code civil, notamment la personne ayant assisté à l’accouchement lorsque les parents ne la font pas."
+        ],
+        [
+          "La notion de secret médical a été abordée pour la première fois dans le Code de déontologie.",
+          0,
+          "Le secret médical est bien antérieur au Code de déontologie moderne, notamment présent dans la tradition hippocratique."
+        ],
+        [
+          "Violer le secret médical n’a aucun impact sur l’autonomie du patient.",
+          0,
+          "La divulgation non autorisée prive le patient de la maîtrise de ses informations et porte atteinte à son autonomie et à sa confiance."
+        ],
+        [
+          "En cas de violences conjugales, de danger immédiat et d’emprise, le médecin doit effectuer un signalement uniquement si la victime donne son accord.",
+          0,
+          "La loi prévoit une possibilité de signalement sans accord dans certaines conditions strictes, notamment danger immédiat et emprise, en informant la victime lorsque cela est possible."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Démarche clinique",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "La démarche clinique comprend trois temps : diagnostique, pronostique et thérapeutique.",
+          1,
+          "Le temps diagnostique identifie la cause, le pronostique envisage l’évolution, et le thérapeutique détermine la prise en charge."
+        ],
+        [
+          "Le temps pronostique vise à identifier la cause des symptômes du patient.",
+          0,
+          "Identifier la cause relève du temps diagnostique ; le pronostic porte sur l’évolution probable."
+        ],
+        [
+          "L’approche analytique permet de confirmer, d’écarter ou de générer de nouvelles hypothèses.",
+          1,
+          "La logique analytique s’appuie sur l’analyse des signes et des résultats pour éprouver ou construire les hypothèses."
+        ],
+        [
+          "La logique pragmatique privilégie les diagnostics les plus graves même lorsqu’ils sont peu probables.",
+          1,
+          "La logique pragmatique tient compte des conséquences pratiques d’un diagnostic et du risque de manquer une situation grave ou urgente, même si elle est moins probable."
+        ],
+        [
+          "L’incertitude diagnostique impose au médecin de différer toute décision thérapeutique.",
+          0,
+          "Une décision peut être nécessaire malgré l’incertitude, en adaptant la conduite à tenir au risque, à l’urgence et aux informations disponibles."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Raisonnement médical et PICOT",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Une question diagnostique peut comparer un nouveau test à un test de référence ; l’évaluation d’un traitement qui améliore l’évolution relève plutôt d’une question thérapeutique.",
+          1,
+          "La précision d’un test relève du diagnostic ; l’effet d’un traitement relève de la thérapeutique. Le terme « intervention pronostique » employé dans l’énoncé est impropre."
+        ],
+        [
+          "Les trois étapes logiques du raisonnement médical sont : générer des hypothèses, interpréter puis décider.",
+          1,
+          "Le raisonnement consiste notamment à construire des hypothèses, interpréter les données et choisir une conduite à tenir."
+        ],
+        [
+          "Un signe pathognomonique caractérise une maladie unique et permet d’établir le diagnostic lorsqu’il est présent ; son absence n’exclut pas la maladie.",
+          1,
+          "Un signe pathognomonique est très spécifique. Son absence n’exclut pas la maladie, car le signe peut ne pas être présent chez tous les patients."
+        ],
+        [
+          "La décision médicale est un processus cognitif consistant à choisir entre plusieurs options face à une situation clinique.",
+          1,
+          "La décision médicale implique de comparer des options et de choisir celle qui paraît la plus adaptée au contexte."
+        ],
+        [
+          "PICOT signifie Patient, Intervention, Comparateur, Observation, Temps.",
+          0,
+          "Le O de PICOT renvoie à Outcome (critère de jugement/résultat), et non à Observation."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Qualité des données de santé",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "La complétude d’une donnée correspond au fait de pouvoir retracer son parcours et toutes ses modifications.",
+          0,
+          "La complétude désigne la présence des informations nécessaires. Pouvoir retracer l’origine et les modifications correspond à la traçabilité/provenance."
+        ],
+        [
+          "Les trois qualités attendues d’une donnée sont l’exactitude, la complétude et la provenance.",
+          0,
+          "Dans le cours de la séance 3, cinq qualités sont listées : exactitude, complétude, actualité, provenance et sécurité. La proposition réduit la liste et est incomplète."
+        ],
+        [
+          "Une donnée de santé indirecte permet d’émettre une déduction sur l’état de santé d’une personne.",
+          1,
+          "Une donnée indirecte peut, par croisement ou interprétation, révéler une information concernant l’état de santé."
+        ],
+        [
+          "Les données de santé sont très protégées et sont donc très peu ou jamais exposées aux cyberattaques.",
+          0,
+          "Les données de santé sont des cibles sensibles ; les protections réduisent les risques mais ne suppriment pas les cyberattaques."
+        ],
+        [
+          "Les données mesurées par une montre connectée, comme la fréquence cardiaque, peuvent constituer des données de santé.",
+          1,
+          "Une mesure liée à l’état physiologique d’une personne, telle que la fréquence cardiaque, peut être une donnée de santé."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Urbanisation et sécurité numérique",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "L’urbanisation est la procédure qui permet de supprimer une donnée d’un système informatique.",
+          0,
+          "L’urbanisation organise l’architecture et les échanges du système d’information ; la suppression de données est une opération distincte."
+        ],
+        [
+          "L’identitovigilance permet d’éviter qu’un résultat médical soit associé au mauvais patient.",
+          1,
+          "L’identitovigilance vérifie l’identité du patient tout au long de la prise en charge pour éviter les erreurs d’attribution."
+        ],
+        [
+          "L’interopérabilité consiste uniquement à sécuriser les échanges entre les logiciels de santé.",
+          0,
+          "Elle concerne aussi la capacité à échanger, traiter et interpréter correctement des données selon des standards techniques, syntaxiques et sémantiques."
+        ],
+        [
+          "La disponibilité signifie qu’un professionnel peut accéder aux informations nécessaires au moment où il en a besoin.",
+          1,
+          "La disponibilité fait partie des objectifs de sécurité : l’information doit être accessible aux personnes autorisées au moment utile."
+        ],
+        [
+          "La traçabilité permet de savoir qui a consulté un dossier patient et à quel moment.",
+          1,
+          "Les journaux et traces d’accès permettent notamment d’identifier les consultations, leurs auteurs et leurs horaires."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Sémantique : peau et anatomie",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "La trichotillomanie désigne une habitude d’arrachage des cheveux ou des poils.",
+          1,
+          "Tricho- renvoie aux cheveux/poils ; le terme désigne un comportement répétitif d’arrachage."
+        ],
+        [
+          "Les racines somato- et derm- désignent toutes deux le corps dans son ensemble.",
+          0,
+          "Somato- désigne le corps ; derm- désigne la peau."
+        ],
+        [
+          "L’atlas correspond à la première vertèbre cervicale.",
+          1,
+          "L’atlas est la première vertèbre cervicale, C1."
+        ],
+        [
+          "Les racines dactyl(o)- et digit- désignent exclusivement les doigts de la main.",
+          0,
+          "Elles peuvent désigner les doigts des mains ou les orteils des pieds."
+        ],
+        [
+          "Le terme dyshidrose renvoie, dans son étymologie, à une anomalie de la sudation.",
+          1,
+          "Le terme est historiquement construit autour de l’idée d’un trouble de la sueur/sudation ; il ne faut toutefois pas en déduire à lui seul le mécanisme exact de l’affection."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Sémantique : membres et instruments",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "La racine por- renvoie à la notion de passage ou d’orifice.",
+          1,
+          "Por- renvoie à un pore ou un passage."
+        ],
+        [
+          "Le terme micromélie désigne des membres anormalement courts.",
+          1,
+          "Micro- signifie petit et -mélie renvoie aux membres."
+        ],
+        [
+          "Le sphygmomanomètre est un instrument permettant de mesurer la pression artérielle.",
+          1,
+          "Le sphygmomanomètre est l’appareil de mesure de la pression artérielle, aussi appelé tensiomètre."
+        ],
+        [
+          "La racine cox- renvoie au coccyx.",
+          0,
+          "Cox- renvoie à la hanche ; le coccyx est désigné par coccyg-."
+        ],
+        [
+          "La racine chir- désigne le pied.",
+          0,
+          "Chir-/chiro- renvoie à la main ; le pied est notamment désigné par pod(o)- ou péd(o)-."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Sémantique : œil, nerfs et inflammation",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) INEXACTE(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Le radical dacrym- signifie larme.",
+          0,
+          "L’item est exact : dacry(o)- désigne la larme."
+        ],
+        [
+          "Un patient qui voit les objets plus petits avec un œil qu’avec l’autre présente une anisopie.",
+          1,
+          "L’inégalité de taille des images perçues correspond à une aniséiconie. Le terme anisopie n’est pas le terme attendu pour ce phénomène."
+        ],
+        [
+          "Une encéphalomyélite désigne une inflammation des muscles qui soutiennent l’encéphale.",
+          1,
+          "L’encéphalomyélite est une inflammation de l’encéphale et de la moelle épinière ; myél- ne signifie pas muscle."
+        ],
+        [
+          "Selon le contexte, le radical tars- peut désigner les structures tarsales de la paupière ou le tarse du pied.",
+          0,
+          "L’item est exact : le terme tarsus est employé pour le tarse du pied et les structures tarsales palpébrales."
+        ],
+        [
+          "Des décharges électriques douloureuses au niveau de l’œil suffisent à diagnostiquer une névrite optique.",
+          1,
+          "Ces douleurs ne suffisent pas à établir une névrite optique ; une douleur de type décharge peut relever d’une douleur névralgique et nécessite un examen clinique."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Sémantique : nez, bouche et langue",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Une épistaxis peut être qualifiée de rhinorragie.",
+          1,
+          "Les deux termes désignent un saignement provenant du nez."
+        ],
+        [
+          "Un piercing septum est un piercing situé au niveau du nez.",
+          1,
+          "Le septum est la cloison nasale ; le piercing septum traverse cette région."
+        ],
+        [
+          "Une ouranite est une inflammation du palais.",
+          1,
+          "Ouran- désigne le palais et -ite une inflammation."
+        ],
+        [
+          "L’odontologie est la science qui étudie les dents.",
+          1,
+          "Odont(o)- signifie dent ; l’odontologie concerne l’étude et les soins dentaires."
+        ],
+        [
+          "La glossoplégie est une paralysie de la langue.",
+          1,
+          "Gloss(o)- désigne la langue et -plégie une paralysie."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Sémantique : ORL et organes sensoriels",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "ORL signifie Ortho-Rhino-Laryngologie.",
+          0,
+          "ORL signifie oto-rhino-laryngologie : oreilles, nez et larynx."
+        ],
+        [
+          "Acouphène peut se comprendre comme une perception sonore qui apparaît sans source sonore externe correspondante.",
+          1,
+          "L’acouphène est la perception d’un son en l’absence de source sonore externe ; l’étymologie renvoie à l’audition et à une apparition/perception."
+        ],
+        [
+          "L’hémoptysie signifie une expectoration de sang.",
+          1,
+          "Hémo- = sang et -ptysie = cracher : c’est le rejet de sang par les voies respiratoires."
+        ],
+        [
+          "Un osmologue est une personne qui étudie les odeurs ou l’odorat.",
+          1,
+          "Osmo- renvoie à l’odeur ; l’osmologie étudie les odeurs."
+        ],
+        [
+          "L’injection de Botox dans les lèvres provoque une macrochéilie.",
+          0,
+          "La macrochéilie est une augmentation du volume des lèvres ; le Botox n’est pas un produit de comblement volumateur. Les produits de comblement sont notamment à base d’acide hyaluronique."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Sémantique : sein et squelette",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Le radical cléid- (petite clé) désigne la clavicule.",
+          1,
+          "Cléid- renvoie à la clavicule, dont le nom évoque une petite clé."
+        ],
+        [
+          "Le radical myél- désigne la moelle, qu’elle soit épinière ou osseuse.",
+          1,
+          "Myél- désigne la moelle ; le contexte précise moelle épinière ou moelle osseuse."
+        ],
+        [
+          "Le stéthoscope est un instrument qui permet d’écouter les sons de la poitrine.",
+          1,
+          "Stéth(o)- renvoie à la poitrine et -scope à l’observation/examen ; le stéthoscope sert à l’auscultation."
+        ],
+        [
+          "Une thélalgie correspond à une douleur de l’ensemble du sein.",
+          0,
+          "Thél- désigne le mamelon ; thélalgie est une douleur du mamelon. Une douleur du sein se nomme plutôt mastalgie."
+        ],
+        [
+          "L’aréole correspond à la zone pigmentée située autour du mamelon.",
+          1,
+          "L’aréole mammaire est la zone circulaire pigmentée autour du mamelon."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Sémantique : vaisseaux et appareil digestif",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Un médicament vasoconstricteur provoque une augmentation du diamètre des vaisseaux sanguins.",
+          0,
+          "La vasoconstriction diminue le diamètre des vaisseaux ; la vasodilatation l’augmente."
+        ],
+        [
+          "L’artériosclérose désigne le durcissement des artères.",
+          1,
+          "Artério- renvoie aux artères et -sclérose au durcissement."
+        ],
+        [
+          "Une pyléphlébite désigne une inflammation de la veine porte.",
+          1,
+          "Pylé- désigne la veine porte, phléb- une veine et -ite une inflammation."
+        ],
+        [
+          "Les vaisseaux capillaires sont appelés ainsi parce qu’ils se trouvent à la base des cheveux.",
+          0,
+          "Ils sont dits capillaires en raison de leur très petit calibre, comparable à un cheveu, et non de leur localisation."
+        ],
+        [
+          "Une hématémèse est un vomissement de sang provenant des voies aériennes supérieures.",
+          0,
+          "L’hématémèse est un vomissement de sang d’origine digestive ; le sang expectoré par les voies respiratoires correspond à une hémoptysie."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Sémantique : respiration et sécrétions",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Un météorisme est un gonflement de l’abdomen dû à une accumulation de liquide dans le tube digestif.",
+          0,
+          "Le météorisme est une distension abdominale liée à une accumulation de gaz, et non de liquide."
+        ],
+        [
+          "Une hypercapnie désigne une augmentation du CO₂ dans le sang artériel.",
+          1,
+          "Hyper- = augmentation ; capnie renvoie au CO₂ sanguin."
+        ],
+        [
+          "La fumée est une substance tussigène.",
+          1,
+          "Tussigène signifie qui provoque la toux ; la fumée peut irriter les voies respiratoires et déclencher la toux."
+        ],
+        [
+          "Un élément qui provoque la formation de larmes peut être qualifié de pleural.",
+          0,
+          "Pleural renvoie à la plèvre ; lacrimogène ou dacryogène renvoie à la production de larmes."
+        ],
+        [
+          "Une dyspnée correspond à une sensation de respiration difficile.",
+          1,
+          "La dyspnée est une gêne respiratoire ou sensation de difficulté à respirer."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Sémantique : appareil cardiovasculaire et digestif",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "La tachycardie désigne une accélération du rythme cardiaque.",
+          1,
+          "Tachy- signifie rapide et -cardie renvoie au rythme du cœur."
+        ],
+        [
+          "Est dit splanchnique ce qui appartient ou se rapporte aux viscères.",
+          1,
+          "Splanchn(o)- désigne les viscères."
+        ],
+        [
+          "Le radical cholangio- se rapporte aux voies biliaires.",
+          1,
+          "Cholangio- désigne les voies biliaires."
+        ],
+        [
+          "Une cololyse est une opération destinée à libérer le côlon de ses adhérences.",
+          1,
+          "Colo- désigne le côlon et -lyse une libération ou section d’adhérences."
+        ],
+        [
+          "La dyspepsie désigne un trouble fonctionnel de la respiration.",
+          0,
+          "La dyspepsie désigne une digestion difficile ou des troubles digestifs ; la difficulté respiratoire est une dyspnée."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Sémantique : appareil digestif et pelvis",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) INEXACTE(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Une hypotrophie de la rate peut être appelée splénomégalie.",
+          1,
+          "Hypotrophie signifie diminution de volume ; splénomégalie signifie augmentation du volume de la rate."
+        ],
+        [
+          "La proctalgie correspond à une douleur anale ou rectale.",
+          0,
+          "L’item est exact : proct(o)- renvoie au rectum/anus et -algie à la douleur."
+        ],
+        [
+          "Une sphinctérotomie désigne la section chirurgicale d’un sphincter.",
+          0,
+          "L’item est exact : -tomie signifie incision ou section."
+        ],
+        [
+          "Le radical entér- désigne quelque chose d’entier.",
+          1,
+          "Entér- renvoie à l’intestin ; il ne signifie pas « entier »."
+        ],
+        [
+          "Le radical -pyg(i)e désigne les fesses.",
+          0,
+          "L’item est exact : pyg- ou -pygie renvoie à la région fessière."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Sémantique : appareil urinaire et génital",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Le radical vésic- désigne la vésicule biliaire.",
+          0,
+          "Vésic- renvoie le plus souvent à la vessie ; la vésicule biliaire est notamment désignée par cholécyst-."
+        ],
+        [
+          "L’urèse correspond à l’émission ou l’élimination de l’urine.",
+          1,
+          "Urèse renvoie à l’excrétion urinaire ; le terme est lié à la miction."
+        ],
+        [
+          "Le radical oestr- renvoie à l’œstrus et entre dans la formation du terme œstrogène, qui désigne une hormone.",
+          1,
+          "Oestr- renvoie à l’œstrus ; les œstrogènes sont des hormones sexuelles."
+        ],
+        [
+          "Une femme multigeste est une femme qui a accouché plusieurs fois.",
+          0,
+          "Multigeste signifie qu’elle a connu plusieurs grossesses ; multipare signifie qu’elle a accouché plusieurs fois."
+        ],
+        [
+          "Oophor- désigne l’ovaire, littéralement l’organe qui porte l’œuf.",
+          1,
+          "Oophor(o)- désigne l’ovaire, formé à partir de racines grecques liées à l’œuf et au fait de porter."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Sémantique : homme et femme",
+      "q": "Quel radical désigne l’homme au sens d’individu masculin ?",
+      "inv": 0,
+      "p": [
+        [
+          "Gynéc(o)-",
+          0,
+          "Gynéc(o)- désigne la femme."
+        ],
+        [
+          "Anthrop(o)-",
+          0,
+          "Anthrop(o)- désigne l’être humain ou l’humanité, sans spécifier le sexe."
+        ],
+        [
+          "Vir(o)-",
+          0,
+          "Vir- vient du latin vir, homme ; dans les racines médicales de cet item, le radical attendu pour homme est andr(o)-. La distinction peut être dépendante du vocabulaire du cours."
+        ],
+        [
+          "Andr(o)-",
+          1,
+          "Andr(o)- désigne l’homme au sens masculin, par opposition à gynéc(o)-."
+        ],
+        [
+          "Gyn(o)-",
+          0,
+          "Gyn(o)- renvoie à la femme."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Sémantique : sang, bile et glandes",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Une hémorragie correspond à un écoulement de sang.",
+          1,
+          "Hémo- désigne le sang et -rragie un écoulement abondant ou une perte."
+        ],
+        [
+          "Le terme rhinorrhée désigne nécessairement un saignement de nez.",
+          0,
+          "Rhinorrhée désigne un écoulement nasal, qui n’est pas nécessairement sanglant. Un saignement nasal est une épistaxis/rhinorragie."
+        ],
+        [
+          "Le mot cholagogue signifie littéralement « qui conduit la bile ».",
+          0,
+          "Cholagogue désigne une substance qui favorise l’évacuation de la bile ; « qui conduit la bile » ne traduit pas correctement le terme."
+        ],
+        [
+          "Le préfixe cata- indique un mouvement qui va vers le haut.",
+          0,
+          "Cata- indique généralement un mouvement vers le bas ou de haut en bas ; ana- peut exprimer un mouvement vers le haut."
+        ],
+        [
+          "Une glande endocrine est une glande qui sécrète des substances, notamment des hormones, dans le milieu intérieur.",
+          1,
+          "Les glandes endocrines libèrent leurs sécrétions dans le milieu intérieur, notamment dans le sang."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Sémantique : mouvements et contractions",
+      "q": "Parmi les propositions suivantes, laquelle (lesquelles) est (sont) exacte(s) ?",
+      "inv": 0,
+      "p": [
+        [
+          "Le suffixe -ptose désigne une chute ou un abaissement.",
+          1,
+          "-Ptose renvoie à une chute ou un prolapsus."
+        ],
+        [
+          "Le suffixe lapsus désigne le durcissement anormal d’un tissu.",
+          0,
+          "Lapsus renvoie à une chute/glissement ; le durcissement anormal est une sclérose."
+        ],
+        [
+          "Une contraction involontaire peut être appelée un spasme.",
+          1,
+          "Un spasme est une contraction involontaire, brusque et souvent douloureuse d’un muscle."
+        ],
+        [
+          "Dans une achalasie, il existe un défaut de relâchement ou de relaxation.",
+          1,
+          "A- indique une absence ou un défaut ; -chalasie renvoie au relâchement."
+        ],
+        [
+          "Aucune des propositions précédentes n’est vraie.",
+          0,
+          "Les propositions A, C et D sont exactes."
+        ]
+      ]
+    },
+    {
+      "s": "Concours blanc 2",
+      "th": "Sémantique : appareil génital masculin",
+      "q": "Parmi les propositions suivantes, quels radicaux peuvent signifier testicule ?",
+      "inv": 0,
+      "p": [
+        [
+          "Burs-",
+          0,
+          "Burs- désigne une bourse ou un sac ; il ne constitue pas ici la racine anatomique attendue pour testicule."
+        ],
+        [
+          "Funicul-",
+          0,
+          "Funicul- renvoie au cordon, notamment au cordon spermatique, pas au testicule lui-même."
+        ],
+        [
+          "Orchid-",
+          1,
+          "Orchid(o)- désigne le testicule."
+        ],
+        [
+          "Posth-",
+          0,
+          "Posth- renvoie au prépuce."
+        ],
+        [
+          "Testi-",
+          1,
+          "Testi- ou testicul- désigne le testicule."
+        ]
+      ]
     }
   ],
   "cards": []
