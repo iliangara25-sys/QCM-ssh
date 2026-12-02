@@ -618,9 +618,8 @@ function addPage(){
  $("#example").onclick=()=>download("ssh_exemple.json",JSON.stringify({qcm:[{s:"Séance 2",th:"Éthique médicale",q:"Quel principe impose de respecter un refus libre et éclairé ?",p:[["Autonomie",1,"Le respect de l'autonomie implique de prendre en compte la décision du patient."],["Justice",0,"La justice concerne notamment l'équité."]]}],cards:[{l:"Séance 2",c:"Éthique médicale",t:"Autonomie",d:"Respect des décisions libres et éclairées du patient."}]},null,2));
 }
 
-show(1);
-
-// Ajouts publies dans le depot GitHub : synchronises entre appareils.
+// L’affichage initial attend le chargement de la banque distante pour éviter
+// de restaurer un index sur une liste de questions encore incomplète.
 async function chargerQCMPublies(){
  try {
   const response=await fetch("./qcm-ajouts.json",{cache:"no-store"});
@@ -634,7 +633,7 @@ async function chargerQCMPublies(){
   i=Math.min(Math.max(0,Number(pos[F])||0),Q.length);
   save();
   show(1);
- } catch(error){console.warn("Ajouts publics non charges :",error);}
+ } catch(error){console.warn("Ajouts publics non charges :",error);show(1);}
 }
 chargerQCMPublies();
 </script></body></html>
