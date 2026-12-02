@@ -2648,8 +2648,8 @@
       "p": [
         [
           "Une question diagnostique peut comparer un nouveau test à un test de référence ; l’évaluation d’un traitement qui améliore l’évolution relève plutôt d’une question thérapeutique.",
-          1,
-          "La précision d’un test relève du diagnostic ; l’effet d’un traitement relève de la thérapeutique. Le terme « intervention pronostique » employé dans l’énoncé est impropre."
+          0,
+          "La qualité d’un test relève du diagnostic ; l’effet d’un traitement relève de la thérapeutique. La proposition parle d’une « intervention pronostique », ce qui est impropre : elle doit donc être considérée comme inexacte."
         ],
         [
           "Les trois étapes logiques du raisonnement médical sont : générer des hypothèses, interpréter puis décider.",
