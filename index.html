@@ -472,15 +472,46 @@ function lexHTML(q){q=(q||"").toLowerCase().trim();
  return LEX.reduce((a,d,i,r)=>{const f=(i==0||r[i-1].l!=d.l);return a+(f?(i?"</details>":"")+`<details><summary>${d.l} (${LEX_CARDS.filter(c=>c.l==d.l).length} mots)</summary>`:"")+`<h3>${esc(d.c)||"Cours"}</h3><ul>`+d.r.map(x=>`<li><b>${esc(x[0])}</b><span class="mu">${esc(x[1])}</span></li>`).join("")+"</ul>"},"")+"</details>"}
 ALL.forEach((q,k)=>q.id=k);
 let i=0,ans={},done={},res={},pos={};
-try{const z=JSON.parse(localStorage.getItem("qs")||"{}");ans=z.ans||{};done=z.done||{};res=z.res||{};pos=z.pos||{};Object.keys(ans).forEach(k=>ans[k]=ans[k].map(x=>x===null?undefined:x));if(z.F){F=z.F;Q=F=="Tout"?ALL:ALL.filter(q=>q.s==F)}i=Math.min(pos[F]||0,Q.length)}catch(e){}
-function save(){pos[F]=i;try{localStorage.setItem("qs",JSON.stringify({ans,done,res,pos,F}))}catch(e){}}
+const PROGRESS_KEY="ssh_progress_v3";
+function readProgress(){
+ try{
+  const raw=localStorage.getItem(PROGRESS_KEY)||localStorage.getItem("qs")||"{}";
+  const z=JSON.parse(raw);
+  ans=z.ans&&typeof z.ans==="object"?z.ans:{};
+  done=z.done&&typeof z.done==="object"?z.done:{};
+  res=z.res&&typeof z.res==="object"?z.res:{};
+  pos=z.pos&&typeof z.pos==="object"?z.pos:{};
+  Object.keys(ans).forEach(k=>{if(Array.isArray(ans[k]))ans[k]=ans[k].map(x=>x===null?undefined:x)});
+  if(typeof z.F==="string"){F=z.F;Q=F=="Tout"?ALL:ALL.filter(q=>q.s==F)}
+  // Ne pas tronquer l’index avant le chargement des QCM publiés.
+  i=Math.max(0,Number(pos[F])||0);
+ }catch(e){console.warn("Progression locale illisible :",e)}
+}
+readProgress();
+function save(){
+ pos[F]=i;
+ const payload=JSON.stringify({version:3,ans,done,res,pos,F,savedAt:Date.now()});
+ try{
+  localStorage.setItem(PROGRESS_KEY,payload);
+  // Conserver aussi l’ancienne clé pour assurer la compatibilité avec les anciennes versions.
+  localStorage.setItem("qs",payload);
+  return true;
+ }catch(e){
+  console.warn("Impossible de sauvegarder la progression localement :",e);
+  return false;
+ }
+}
+// Sécurise la sauvegarde lorsque l’utilisateur ferme l’onglet ou le navigateur.
+window.addEventListener("pagehide",save);
+window.addEventListener("beforeunload",save);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")save();});
 const sc=()=>Q.reduce((a,q)=>a+(done[q.id]?res[q.id]:0),0);
-function prog(){const n=Q.filter(q=>done[q.id]).length,t=Q.length;return `<div class="mu" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>Progression : <b>${n}/${t}</b> questions · ${sc()} items justes</span><button class="b" id="rs" style="padding:4px 10px;font-size:12px">↺ Réinitialiser</button></div><div style="height:7px;background:var(--bd);border-radius:6px;margin:6px 0 12px;overflow:hidden"><i style="display:block;height:100%;width:${100*n/Math.max(t,1)}%;background:var(--ac)"></i></div>`}
+function prog(){const n=Q.filter(q=>done[q.id]).length,t=Q.length;return `<div class="mu" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>Progression : <b>${n}/${t}</b> questions · ${sc()} items justes<br><small style="color:var(--ok);font-weight:600">✓ Sauvegarde automatique activée sur cet appareil</small></span><button class="b" id="rs" style="padding:4px 10px;font-size:12px">↺ Réinitialiser</button></div><div style="height:7px;background:var(--bd);border-radius:6px;margin:6px 0 12px;overflow:hidden"><i style="display:block;height:100%;width:${100*n/Math.max(t,1)}%;background:var(--ac)"></i></div>`}
 function resetF(){Q.forEach(q=>{delete ans[q.id];delete done[q.id];delete res[q.id]});i=0;save();quiz();scrollTo(0,0)}
 const $=s=>document.querySelector(s),L="ABCDE";
 function show(t){[1,2,3,4].forEach(k=>$("#n"+k).classList.toggle("on",t==k));if(t==1)quiz();else if(t==3){mk();fcards()}else if(t==4)addPage();else rev()}
 $("#n1").onclick=()=>show(1);$("#n2").onclick=()=>show(2);$("#n3").onclick=()=>show(3);$("#n4").onclick=()=>show(4);
-function setF(f){save();F=f;Q=f=="Tout"?ALL:ALL.filter(q=>q.s==f);i=Math.min(pos[F]||0,Q.length);quiz()}
+function setF(f){save();F=f;Q=f=="Tout"?ALL:ALL.filter(q=>q.s==f);i=Math.min(Math.max(0,Number(pos[F])||0),Q.length);save();quiz()}
 function chips(){return `<div class="chips">`+["Tout",...new Set(ALL.map(q=>q.s))].sort((a,b)=>a==="Tout"?-1:b==="Tout"?1:/^Séance\s+\d+/i.test(a)&&!/^Séance\s+\d+/i.test(b)?-1:!/^Séance\s+\d+/i.test(a)&&/^Séance\s+\d+/i.test(b)?1:a.localeCompare(b,"fr",{numeric:true})).map(f=>`<button class="b${f==F?" p":""}" style="flex:0 0 auto;width:auto;height:auto;border-radius:20px;padding:5px 14px;font-size:13px" data-f="${esc(f)}">${esc(f)}</button>`).join("")+`</div>`}
 function pills(){return `<div class="pl">`+Q.map((q,n)=>`<button data-n="${n}" class="${n==i?"cur ":""}${done[q.id]?(res[q.id]==q.p.length?"g":"r"):""}">${n+1}</button>`).join("")+`</div>`}
 function quiz(){
@@ -598,6 +629,10 @@ async function chargerQCMPublies(){
   n.qcm.forEach(q=>{q.id=ALL.length;ALL.push(q)});
   n.cards.forEach(c=>CARDS.push({...c,id:CARDS.length}));
   Q=F==="Tout"?ALL:ALL.filter(q=>q.s===F);
+  // Les séries publiées ne sont ajoutées qu’après le chargement du HTML.
+  // On restaure donc l’index seulement maintenant, quand la liste complète existe.
+  i=Math.min(Math.max(0,Number(pos[F])||0),Q.length);
+  save();
   show(1);
  } catch(error){console.warn("Ajouts publics non charges :",error);}
 }
