@@ -139,7 +139,8 @@ const $=s=>document.querySelector(s);
 function list(){return questions.map((q,i)=>({...q,original:i})).filter(q=>filter==="all"||(filter==="annales"?q.original<3:filter==="old"?q.original>=3&&q.original<5:q.original>=5))}
 function setFilter(f){filter=f;index=0;selected=[];submitted=false;score=0;completed=0;document.querySelectorAll("#filters button").forEach(b=>b.classList.toggle("active",b.dataset.filter===f));render()}
 document.querySelectorAll("#filters button").forEach(b=>b.addEventListener("click",()=>setFilter(b.dataset.filter)));
-if(new URLSearchParams(location.search).get("embed")==="1"){document.body.classList.add("embedded")}\nfunction render(){
+if(new URLSearchParams(location.search).get("embed")==="1"){document.body.classList.add("embedded")}
+function render(){
  const qs=list(),q=qs[index];
  $("#bar").style.width=(qs.length?((index+(submitted?1:0))/qs.length*100):0)+"%";
  $("#progressText").textContent=qs.length?("Question "+(index+1)+" / "+qs.length+" · "+score+" réponse(s) entièrement exacte(s)"):"";
