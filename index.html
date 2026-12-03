@@ -661,9 +661,9 @@ BIO_QUESTIONS.push(...[{"source":"Annale · année à confirmer · série relati
 function bioList(){
  return BIO_QUESTIONS.map((q,i)=>({...q,original:i})).filter(q=>
   bioFilter==="all" ||
-  (bioFilter==="annales" && q.source.indexOf("Annale")===0) ||
-  (bioFilter==="2022" && q.source.indexOf("Annale 2022")===0) ||
-  (bioFilter==="2021" && q.source.indexOf("Annale 2021")===0) ||
+  (bioFilter==="annales" && (q.source.indexOf("Annale")===0 || q.source.indexOf("Mineure Santé 1")===0)) ||
+  (bioFilter==="2022" && (q.source.indexOf("Annale 2022")===0 || q.source.indexOf("Mineure Santé 1 · 16 décembre 2022")===0)) ||
+  (bioFilter==="2021" && (q.source.indexOf("Annale 2021")===0 || q.source.indexOf("Mineure Santé 1 · 10 décembre 2021")===0)) ||
   (bioFilter==="2024" && q.source.indexOf("Annale 2024")===0) ||
   (bioFilter==="unknown" && q.source.indexOf("Annale · année à confirmer")===0) ||
   (bioFilter==="old" && q.source.indexOf("Support Galien")===0) ||
