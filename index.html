@@ -10,7 +10,7 @@
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
 .w{max-width:760px;margin:0 auto;padding:12px 16px 24px}
 nav{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--bd);margin-bottom:14px}
-nav button{flex:1;border:0;background:transparent;color:var(--mu);padding:10px;border-radius:10px;cursor:pointer;font:600 15px system-ui,sans-serif}
+nav button,nav a{flex:1;min-width:0;text-align:center;border:0;background:transparent;color:var(--mu);padding:10px 6px;border-radius:10px;cursor:pointer;font:600 15px system-ui,sans-serif;text-decoration:none;white-space:nowrap}nav a{background:var(--acb);color:var(--ac)}
 nav button.on{background:var(--acb);color:var(--ac)}
 .b{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 18px;border-radius:10px;cursor:pointer;font:inherit}
 .b.p{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}.b:disabled{opacity:.4;cursor:not-allowed}
@@ -50,7 +50,7 @@ details{border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin:8p
 /* Masquer uniquement l'onglet Ajouter, sans modifier le fonctionnement de l'application. */
 #n4 { display: none !important; }
 </style></head><body><div class="w">
-<nav><button id="n1" class="on">🧪 QCM</button><button id="n3">🃏 Flashcards</button><button id="n2">📚 Révision</button><button id="n4">➕ Ajouter</button></nav>
+<nav><button id="n1" class="on">🧪 QCM</button><button id="n3">🃏 Flashcards</button><button id="n2">📚 Révision</button><button id="n4">➕ Ajouter</button><a href="./biophysique.html" target="_blank" rel="noopener">⚛️ Biophysique ↗</a></nav>
 <div id="app"></div></div>
 <script>
 /* ====== DONNÉES : pour ajouter des QCM, copier un bloc {th,q,p:[[texte,vrai?,explication],…]} ====== */
