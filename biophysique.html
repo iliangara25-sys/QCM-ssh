@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM Biophysique — Radioactivité et rayonnements ionisants</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f5fb;--card:#fff;--tx:#1c2033;--mu:#6b7090;--ac:#4f46e5;--acb:#eceafd;--ok:#15803d;--okb:#e6f6ec;--ko:#c2410c;--kob:#fff0e6;--bd:#dfe2f0}
+@media(prefers-color-scheme:dark){:root{--bg:#12141f;--card:#1b1e2e;--tx:#e9ebf7;--mu:#9a9fc0;--ac:#8b85ff;--acb:#262a47;--ok:#5fd08e;--okb:#16301f;--ko:#ffa066;--kob:#3a2416;--bd:#2c3050}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+.w{max-width:820px;margin:auto;padding:16px 16px 30px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 16px}
+a{color:var(--ac);text-decoration:none;font-weight:650}.back{border:1px solid var(--bd);padding:8px 12px;border-radius:10px;background:var(--card)}
+h1{font-size:clamp(23px,4vw,31px);line-height:1.15;margin:0 0 6px}h2{font-size:20px;margin:0 0 10px}p{margin:8px 0}.muted{color:var(--mu);font-size:13px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:17px;margin:12px 0}
+.info{background:var(--acb);border-radius:12px;padding:12px 14px;color:var(--tx);font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.filters button,.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 13px;border-radius:10px;font:600 14px system-ui;cursor:pointer}
+.filters button.active{background:var(--acb);border-color:var(--ac);color:var(--ac)}
+.progress{height:7px;background:var(--bd);border-radius:9px;overflow:hidden;margin:12px 0}.progress>div{height:100%;background:var(--ac);width:0;transition:width .2s}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.pill{display:inline-block;background:var(--acb);color:var(--ac);padding:3px 9px;border-radius:20px;font-size:12px;font-weight:700}
+.qtext{font-size:18px;font-weight:700;margin:8px 0 14px}
+.prop{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--bd);border-radius:12px;padding:12px;margin:9px 0;background:var(--bg);cursor:pointer}
+.prop input{accent-color:var(--ac);width:18px;height:18px;margin:3px 0 0;flex:0 0 auto}
+.letter{font-weight:800;color:var(--ac);min-width:20px}
+.prop.correct{border-color:var(--ok);background:var(--okb)}.prop.incorrect{border-color:var(--ko);background:var(--kob)}
+.explain{font-size:14px;margin-top:8px;color:var(--tx)}.mark{font-size:12px;font-weight:800;margin-left:auto}
+.actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.actions .primary{background:var(--ac);color:#fff;border-color:var(--ac);flex:1}
+button:disabled{opacity:.45;cursor:not-allowed}.feedback{border-radius:12px;padding:12px 14px;margin-top:14px;background:var(--acb)}
+.score{font-size:22px;font-weight:800}.end{text-align:center}.annale-options{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0}
+.annale-options label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--bd);border-radius:10px;padding:10px;background:var(--bg);cursor:pointer}
+.annale-options input{accent-color:var(--ac);margin-top:4px}.small{font-size:12px;color:var(--mu)}
+@media(min-width:620px){.annale-options{grid-template-columns:1fr 1fr}}
+</style></head>
+<body><div class="w">
+<header><div><h1>🧪 Biophysique</h1><div class="muted">Radioactivité · rayonnements ionisants · radiobiologie</div></div><a class="back" href="./index.html">← Site SSH</a></header>
+<div class="info"><strong>QCM transversal — 10 questions.</strong> Les questions 1 à 3 sont des questions des annales 2024 reformulées pour respecter le contenu étudié cette année. Les questions 4 à 10 sont inédites, construites à partir du cours du Pr Semah et des notions vues ensemble. Correction détaillée dès que tu valides chaque question.</div>
+<div class="filters" id="filters"><button data-filter="all" class="active">Tout le QCM (10)</button><button data-filter="annales">Annales 2024 (3)</button><button data-filter="training">Entraînement (7)</button></div>
+<div class="progress"><div id="bar"></div></div><div class="muted" id="progressText">Question 1 / 10</div><main id="main"></main>
+</div>
+<script>
+const questions = [
+{source:"Annale 2024 adaptée",topic:"Sources d’exposition",kind:"code",q:"En s’appuyant sur la répartition moyenne des expositions présentée dans le cours, quel ensemble d’affirmations est exact ?",items:[
+["À l’échelle nationale, la part naturelle de l’exposition moyenne est inférieure à la part artificielle.",false,"Faux : le cours présente environ 66 % d’exposition naturelle et 34 % d’exposition artificielle."],
+["Les rejets des centrales nucléaires représentent la première contribution artificielle à la dose moyenne de la population.",false,"Faux : les expositions médicales représentent environ 1,5 mSv/an, alors que la catégorie industrie, recherche, militaire et retombées est bien plus faible (environ 0,01 mSv/an dans le schéma)."],
+["Les rayonnements cosmiques sont classés parmi les sources artificielles.",false,"Faux : les rayonnements cosmiques sont une source naturelle."],
+["Parmi les expositions artificielles moyennes, les expositions médicales constituent la contribution principale.",true,"Vrai : le cours indique environ 1,5 mSv/an pour les expositions médicales."],
+["Le radon inhalé appartient à la radioactivité artificielle.",false,"Faux : le radon-222 est d’origine naturelle, tellurique, issu de la chaîne de l’uranium-238."]
+],codes:[["A","Les affirmations 1, 2 et 3 sont exactes."],["B","Les affirmations 1, 3 et 5 sont exactes."],["C","Les affirmations 2 et 4 sont exactes."],["D","Seule l’affirmation 4 est exacte."],["E","Une autre combinaison est exacte."]],correct:"D",rationale:"Une seule affirmation est juste : la n°4. La moyenne française est présentée comme environ 4,5 mSv/an, dont 3 mSv/an naturels (66 %) et 1,5 mSv/an artificiels (34 %). Le radon est naturel, et les rayonnements cosmiques sont également naturels."},
+{source:"Annale 2024 adaptée",topic:"Modes d’irradiation",kind:"code",q:"À propos de l’irradiation et des modes d’exposition aux rayonnements ionisants, quelle combinaison est exacte ?",items:[
+["L’irradiation correspond à l’exposition d’un organisme à un flux de rayonnements ionisants.",true,"Vrai : c’est la définition générale de l’irradiation."],
+["Les conséquences biologiques dépendent notamment du mode d’irradiation.",true,"Vrai : exposition externe, contamination externe et contamination interne ne correspondent pas aux mêmes situations."],
+["Lors d’une exposition externe, seul le rayonnement atteint l’organisme et la source reste à l’extérieur.",true,"Vrai : il n’y a pas pénétration de la source radioactive dans l’organisme."],
+["Une contamination externe signifie que la source radioactive a pénétré dans l’organisme.",false,"Faux : en contamination externe, la source est au contact de la peau. La pénétration dans l’organisme caractérise la contamination interne."],
+["Toute exposition aux rayonnements ionisants entraîne nécessairement des lésions mortelles.",false,"Faux : les conséquences dépendent notamment de la dose, du rayonnement et du mode d’exposition."]
+],codes:[["A","Les affirmations 1, 2 et 3 sont exactes."],["B","Les affirmations 1, 3 et 5 sont exactes."],["C","Les affirmations 2 et 4 sont exactes."],["D","Seule l’affirmation 4 est exacte."],["E","Une autre combinaison est exacte."]],correct:"A",rationale:"Les affirmations 1, 2 et 3 sont exactes. Exposition externe = le rayonnement atteint le corps ; contamination externe = la source touche la peau ; contamination interne = la source pénètre dans le corps."},
+{source:"Annale 2024 adaptée",topic:"Chronologie des effets",kind:"code",q:"À propos de la chronologie des effets d’une irradiation, quelle combinaison est exacte ?",items:[
+["Les premières étapes moléculaires, dont l’ionisation et l’excitation, commencent presque immédiatement après l’irradiation.",true,"Vrai : les phénomènes physiques initiaux sont extrêmement rapides."],
+["Des lésions de l’ADN peuvent apparaître dans les minutes qui suivent une irradiation.",true,"Vrai : elles surviennent après les étapes physiques et radiochimiques initiales."],
+["Les effets cliniques précoces peuvent apparaître dès les premières secondes.",false,"Faux : le cours les situe plutôt de quelques heures à quelques mois, après les premières étapes moléculaires et cellulaires."],
+["Des effets de cancérisation peuvent se manifester plusieurs années après l’irradiation.",true,"Vrai : les effets tardifs peuvent apparaître des années ou des dizaines d’années après."],
+["La mort cellulaire fait partie des conséquences biologiques possibles d’une irradiation.",true,"Vrai : le cours distingue notamment la mort immédiate par nécrose et la mort différée ou mitotique."]
+],codes:[["A","Les affirmations 1, 2 et 3 sont exactes."],["B","Les affirmations 1, 3 et 5 sont exactes."],["C","Les affirmations 2, 4 et 5 sont exactes."],["D","Seule l’affirmation 4 est exacte."],["E","Une autre combinaison est exacte."]],correct:"E",rationale:"Les affirmations exactes sont 1, 2, 4 et 5 : cette combinaison ne figure pas parmi A à D, donc la réponse est E (« autre choix à faire »)."},
+{source:"Entraînement inédit",topic:"Origines et désintégrations",kind:"multi",q:"Parmi les propositions suivantes relatives aux sources de radioactivité et aux désintégrations, lesquelles sont exactes ?",items:[
+["Lors d’une désintégration β−, un neutron se transforme en proton avec émission d’un électron et d’un antineutrino.",true,"Vrai : le numéro atomique Z augmente de 1, tandis que le nombre de masse A reste inchangé."],
+["L’uranium-238, le thorium-232 et le potassium-40 font partie des radionucléides telluriques naturels cités dans le cours.",true,"Vrai : ils contribuent à la radioactivité naturelle d’origine terrestre."],
+["Le radon-222 provient de la chaîne de désintégration de l’uranium-238 ; sa période est d’environ 3,8 jours.",true,"Vrai : c’est un gaz incolore et inodore, émetteur α, dont l’exposition se fait notamment par inhalation."],
+["L’exposition aux rayonnements cosmiques diminue lorsque l’altitude augmente.",false,"Faux : elle augmente avec l’altitude, comme l’illustrent les exemples du cours."],
+["Tout rayonnement ionisant est nécessairement issu de la désintégration d’un noyau radioactif.",false,"Faux : les rayons X sont ionisants mais peuvent être produits par un tube à rayons X, sans radioactivité."]
+]},
+{source:"Entraînement inédit",topic:"Imagerie médicale",kind:"multi",q:"Parmi les propositions suivantes relatives à l’imagerie utilisant les rayonnements ionisants, lesquelles sont exactes ?",items:[
+["Les rayons X sont ionisants, mais ne proviennent pas nécessairement d’une désintégration radioactive.",true,"Vrai : ils sont notamment utilisés en radiologie conventionnelle et au scanner."],
+["La caméra de TEP détecte directement les positons émis par le traceur.",false,"Faux : elle détecte les photons γ produits après annihilation du positon avec un électron."],
+["Le technétium-99m est un traceur émetteur γ utilisé en TEMP, avec une période d’environ 6 heures.",true,"Vrai : il est notamment obtenu à partir d’un générateur."],
+["Le [18F]-FDG utilisé en TEP a une période d’environ 110 minutes et est produit par cyclotron.",true,"Vrai : le fluor-18 est un émetteur de positons à vie relativement brève."],
+["L’IRM est un examen utilisant des rayonnements ionisants.",false,"Faux : le cours précise que l’IRM n’est pas un examen irradiant."]
+]},
+{source:"Entraînement inédit",topic:"Effets directs et indirects",kind:"multi",q:"Parmi les propositions suivantes relatives aux mécanismes moléculaires des rayonnements, lesquelles sont exactes ?",items:[
+["L’attaque directe des macromolécules représente environ 80 à 85 % des lésions.",false,"Faux : elle représente environ 15 à 20 % des lésions."],
+["L’effet indirect passe principalement par la radiolyse de l’eau et représente environ 80 à 85 % des lésions.",true,"Vrai : l’eau est très abondante dans la cellule ; sa radiolyse produit notamment des radicaux libres."],
+["L’attaque directe des macromolécules représente environ 15 à 20 % des lésions.",true,"Vrai : elle s’oppose à l’effet indirect majoritaire."],
+["Un radical libre possède un électron non apparié et présente une faible réactivité chimique.",false,"Faux : l’électron non apparié est associé à une forte réactivité chimique."],
+["Un radical libre peut être neutre ou chargé.",true,"Vrai : le cours distingue les radicaux neutres et les ions radicaux."]
+]},
+{source:"Entraînement inédit",topic:"ADN et réparation",kind:"multi",q:"Parmi les propositions suivantes relatives aux lésions de l’ADN et à leur réparation, lesquelles sont exactes ?",items:[
+["L’ADN constitue une cible critique des rayonnements, en raison de sa sensibilité et de son importance pour la cellule.",true,"Vrai : le cours précise que, pour obtenir le même effet cellulaire, la dose nécessaire au niveau du noyau est beaucoup plus faible qu’au niveau de la membrane."],
+["Pour 1 Gy et par cellule, les ruptures simple brin sont généralement plus nombreuses que les ruptures double brin.",true,"Vrai : le cours donne environ 500 à 1 000 ruptures simple brin contre 50 à 100 ruptures double brin."],
+["Les lésions de l’ADN peuvent inclure des ruptures de brins, des modifications des bases ou des sucres et des pontages.",true,"Vrai : plusieurs types de lésions sont décrits dans le cours."],
+["Une réparation fidèle laisse volontairement un ADN viable mais modifié, ce qui entraîne une mutation.",false,"Faux : la réparation fidèle reconstitue intégralement l’ADN. C’est la réparation fautive qui peut laisser un ADN viable mais modifié."],
+["Une réparation fautive mais viable peut conduire à une mutation et, si la cellule n’est pas éliminée, à un risque de cancer ou d’anomalie héréditaire selon le type cellulaire.",true,"Vrai : le devenir dépend notamment du fait que la cellule soit somatique ou germinale et de l’élimination éventuelle par le système immunitaire."]
+]},
+{source:"Entraînement inédit",topic:"Radiosensibilité cellulaire",kind:"multi",q:"Parmi les propositions suivantes relatives à la radiosensibilité cellulaire, lesquelles sont exactes ?",items:[
+["La radiosensibilité est une propriété strictement tissulaire, indépendante du type de cellule.",false,"Faux : le cours insiste sur le fait qu’il s’agit d’une propriété cellulaire."],
+["Une activité reproductrice importante et un avenir mitotique plus long sont associés à une radiosensibilité plus élevée.",true,"Vrai : les cellules peu différenciées et à forte capacité de prolifération sont plus sensibles."],
+["Les cellules pluripotentes de la moelle osseuse et les spermatogonies figurent parmi les cellules les plus sensibles.",true,"Vrai : ce sont les exemples de cellules les plus sensibles explicitement cités."],
+["Les fibroblastes et les cellules endothéliales sont présentés comme plus sensibles que les cellules basales de l’épiderme.",false,"Faux : les fibroblastes et l’endothélium vasculaire sont classés parmi les cellules plus radiorésistantes."],
+["Les cellules riches en mitochondries sont décrites comme plus radiosensibles.",false,"Faux : le cours indique au contraire qu’elles sont moins radiosensibles, tout en précisant que le rôle exact des mitochondries reste mal élucidé."]
+]},
+{source:"Entraînement inédit",topic:"Effets déterministes et stochastiques",kind:"multi",q:"Une situation d’accident nucléaire est décrite dans le cours. Parmi les propositions suivantes, laquelle est exacte ?",items:[
+["Les effets déterministes sont dépourvus de seuil et leur gravité est indépendante de la dose.",false,"Faux : ils possèdent un seuil et leur gravité augmente avec la dose."],
+["Les effets stochastiques sont précoces et leur gravité augmente proportionnellement à la dose.",false,"Faux : ils sont tardifs ; c’est la probabilité d’apparition qui augmente avec la dose, tandis que la gravité est indépendante de la dose."],
+["À Tchernobyl, les effets aigus observés chez des pompiers illustrent des effets déterministes, tandis que l’augmentation des cancers thyroïdiens chez des enfants irradiés illustre des effets stochastiques.",true,"Vrai : c’est la distinction retenue dans le récapitulatif du cours."],
+["Les cancers radio-induits et les effets génétiques sont des exemples d’effets déterministes.",false,"Faux : ils sont classés parmi les effets stochastiques."],
+["Les brûlures cutanées et le syndrome d’irradiation globale aiguë sont des exemples d’effets stochastiques.",false,"Faux : ce sont des exemples d’effets déterministes."]
+]},
+{source:"Entraînement inédit",topic:"Dosimétrie",kind:"multi",q:"Parmi les propositions suivantes relatives aux grandeurs dosimétriques, lesquelles sont exactes ?",items:[
+["La dose absorbée D correspond à la dose moyenne reçue par un tissu ou un organe et s’exprime en gray (Gy).",true,"Vrai : le gray est l’unité de dose absorbée."],
+["La dose équivalente H tient compte de la nature du rayonnement, grâce au facteur de pondération radiologique WR.",true,"Vrai : elle s’exprime en sievert (Sv)."],
+["La dose efficace E prend en compte la radiosensibilité des tissus au moyen du facteur de pondération tissulaire WT.",true,"Vrai : elle s’exprime également en sievert (Sv) et constitue un indicateur global de l’exposition."],
+["La dose efficace se calcule en additionnant simplement les doses absorbées de tous les tissus, sans facteur de pondération.",false,"Faux : le calcul utilise les doses équivalentes de chaque tissu et les facteurs WT : E = ΣT HT × WT."],
+["La limite annuelle de 1 mSv applicable au public s’applique de façon identique aux expositions médicales des patients.",false,"Faux : les expositions médicales du patient relèvent d’un cadre distinct ; le récapitulatif indique qu’il n’existe pas de limite annuelle fixe pour les patients afin de ne pas compromettre la qualité diagnostique ou thérapeutique. Cela ne signifie pas que l’exposition médicale est sans justification ni optimisation."]
+]}
+];
+let filter="all",index=0,selected=[],submitted=false,score=0,completed=0;
+const $=s=>document.querySelector(s);
+function list(){return questions.map((q,i)=>({...q,original:i})).filter(q=>filter==="all"||(filter==="annales"?q.original<3:q.original>=3))}
+function setFilter(f){filter=f;index=0;selected=[];submitted=false;score=0;completed=0;document.querySelectorAll("#filters button").forEach(b=>b.classList.toggle("active",b.dataset.filter===f));render()}
+document.querySelectorAll("#filters button").forEach(b=>b.addEventListener("click",()=>setFilter(b.dataset.filter)));
+function render(){
+ const qs=list(),q=qs[index];
+ $("#bar").style.width=(qs.length?((index+(submitted?1:0))/qs.length*100):0)+"%";
+ $("#progressText").textContent=qs.length?("Question "+(index+1)+" / "+qs.length+" · "+score+" réponse(s) entièrement exacte(s)"):"";
+ if(!q){renderEnd(qs);return}
+ let body='<section class="card"><div class="meta"><span class="pill">'+(q.original<3?"Annale 2024 · question adaptée":"Entraînement inédit")+'</span><span class="muted">'+q.topic+'</span></div><div class="qtext">'+q.q+'</div>';
+ if(q.kind==="code"){
+  body+='<p class="muted">Décide pour chaque proposition numérotée si elle est exacte, puis sélectionne le code correspondant, comme dans le patron des annales.</p><ol>';
+  q.items.forEach(it=>body+='<li>'+it[0]+'</li>');
+  body+='</ol><div class="annale-options">';
+  q.codes.forEach(c=>body+='<label><input type="radio" name="code" value="'+c[0]+'" '+(selected[0]===c[0]?"checked":"")+' '+(submitted?"disabled":"")+'><strong>'+c[0]+'.</strong><span>'+c[1]+'</span></label>');
+  body+='</div>';
+ }else{
+  body+='<p class="muted">Une ou plusieurs réponses exactes. Sélectionne toutes les propositions que tu juges justes, puis valide.</p>';
+  q.items.forEach((it,j)=>{
+   const letter=String.fromCharCode(65+j),checked=selected.includes(j);
+   let cls="";if(submitted)cls=it[1]?"correct":(checked?"incorrect":"");
+   body+='<label class="prop '+cls+'"><input type="checkbox" data-i="'+j+'" '+(checked?"checked":"")+' '+(submitted?"disabled":"")+'><span class="letter">'+letter+'.</span><span>'+it[0]+(submitted?'<div class="explain"><strong>'+(it[1]?"Vrai":"Faux")+'.</strong> '+it[2]+'</div>':"")+'</span>'+(submitted?'<span class="mark">'+(it[1]?"JUSTE":"FAUX")+'</span>':"")+'</label>';
+  });
+ }
+ if(submitted){const exact=q.kind==="code"?selected[0]===q.correct:q.items.every((it,j)=>it[1]===selected.includes(j));body+='<div class="feedback"><strong>'+(exact?"✓ Réponse exacte":"Réponse à corriger")+'</strong><p>'+(q.kind==="code"?"Code attendu : "+q.correct+". ":"")+(q.rationale||"")+'</p></div>';}
+ body+='<div class="actions">'+(index>0?'<button class="btn" id="prev">← Précédente</button>':"")+(submitted?'<button class="btn primary" id="next">'+(index===qs.length-1?"Voir mon bilan":"Question suivante →")+'</button>':'<button class="btn primary" id="validate" '+(selected.length?"":"disabled")+'>Valider ma réponse</button>')+'</div></section>';
+ $("#main").innerHTML=body;
+ document.querySelectorAll('input[type="checkbox"]').forEach(el=>el.addEventListener("change",()=>{const n=Number(el.dataset.i);selected=el.checked?[...selected,n]:selected.filter(x=>x!==n);renderKeepFocus()}));
+ document.querySelectorAll('input[name="code"]').forEach(el=>el.addEventListener("change",()=>{selected=[el.value];$("#validate").disabled=false}));
+ if($("#validate"))$("#validate").addEventListener("click",validate);
+ if($("#next"))$("#next").addEventListener("click",()=>{index++;selected=[];submitted=false;render()});
+ if($("#prev"))$("#prev").addEventListener("click",()=>{index--;selected=[];submitted=false;render()});
+}
+function renderKeepFocus(){const y=window.scrollY;render();window.scrollTo(0,y)}
+function validate(){if(submitted||!selected.length)return;const q=list()[index];submitted=true;const exact=q.kind==="code"?selected[0]===q.correct:q.items.every((it,j)=>it[1]===selected.includes(j));completed++;if(exact)score++;render()}
+function renderEnd(){
+ $("#main").innerHTML='<section class="card end"><div class="pill">Bilan de la séance</div><div class="score">'+score+' / '+completed+'</div><h2>'+(score===completed?"Série maîtrisée":score>=completed/2?"Bon travail, quelques pièges à reprendre":"On consolide les notions fragiles")+'</h2><p>Questions entièrement justes : '+score+'. Questions à revoir : '+(completed-score)+'.</p><p class="muted">Une question est comptée comme juste uniquement si toutes les propositions sont bien classées ou si le code annale exact est sélectionné.</p><div class="actions"><button class="btn primary" id="restart">Recommencer cette série</button></div></section>';
+ $("#bar").style.width="100%";$("#progressText").textContent="Série terminée · "+completed+" question(s) corrigée(s)";
+ $("#restart").onclick=()=>{index=0;selected=[];submitted=false;score=0;completed=0;render()};
+}
+render();
+</script></body></html>
