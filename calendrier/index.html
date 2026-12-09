@@ -671,6 +671,317 @@ button:active:not(:disabled){transform:scale(.96)!important}
 }
 @media(prefers-reduced-motion:reduce){.hero-inner:after{animation:none}.hero-mini-track span{transition:none}}
 
+
+/* ===== Refonte couleur intégrale : le calendrier devient la pièce maîtresse ===== */
+:root{
+ --bg:#f0edff;
+ --surface:#fff;
+ --surface-2:#fff9fc;
+ --surface-3:#f0eaff;
+ --line:#e4dcf5;
+ --ink:#272342;
+ --muted:#77708f;
+ --accent:#7457df;
+ --accent-soft:#eee8ff;
+ --shadow:0 12px 30px rgba(80,54,143,.10);
+ --shadow-hover:0 18px 38px rgba(80,54,143,.17);
+ --sidebar:#29234f;
+}
+:root[data-theme="dark"]{
+ --bg:#111225;
+ --surface:#1c1b34;
+ --surface-2:#24213f;
+ --surface-3:#30294f;
+ --line:#41385f;
+ --ink:#f6f1ff;
+ --muted:#b6aacd;
+ --accent:#b5a0ff;
+ --accent-soft:#332b55;
+ --shadow:0 12px 30px rgba(0,0,0,.24);
+ --shadow-hover:0 18px 38px rgba(0,0,0,.36);
+ --sidebar:#1b1837;
+}
+body{
+ background:
+  radial-gradient(ellipse at 5% 12%,rgba(255,131,180,.20),transparent 30rem),
+  radial-gradient(ellipse at 94% 28%,rgba(107,170,255,.19),transparent 34rem),
+  radial-gradient(ellipse at 45% 100%,rgba(139,113,237,.13),transparent 35rem),
+  var(--bg);
+}
+:root[data-theme="dark"] body{
+ background:
+  radial-gradient(ellipse at 5% 12%,rgba(174,89,158,.13),transparent 30rem),
+  radial-gradient(ellipse at 94% 28%,rgba(74,114,200,.16),transparent 34rem),
+  var(--bg);
+}
+/* Barre latérale : véritable panneau coloré, et non une colonne blanche */
+.sidebar{
+ background:
+  radial-gradient(ellipse at 0% 0%,rgba(174,137,255,.30),transparent 48%),
+  radial-gradient(ellipse at 100% 80%,rgba(240,118,174,.15),transparent 44%),
+  linear-gradient(165deg,#28234f,#34265c 56%,#25234e);
+ border-right:1px solid rgba(255,255,255,.13);
+ color:#fff;
+}
+:root[data-theme="dark"] .sidebar{
+ background:
+  radial-gradient(ellipse at 0% 0%,rgba(126,97,205,.24),transparent 48%),
+  linear-gradient(165deg,#17152f,#242044 60%,#19172f);
+}
+.brand-name{color:#fff}
+.brand-sub,.side-label{color:#c8c0eb}
+.nav-button,.filter-button{color:#e1dcf7}
+.nav-button:hover,.filter-button:hover{background:rgba(255,255,255,.10);color:#fff}
+.nav-button.active{
+ color:#fff;
+ background:linear-gradient(110deg,#8b76f1,#bd6db5);
+ box-shadow:0 8px 20px rgba(12,8,42,.22),inset 0 1px 0 rgba(255,255,255,.20);
+}
+.filter-button[aria-pressed="true"]{
+ color:#fff;background:rgba(255,255,255,.12);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.11);
+}
+.filter-button .tick{color:#b9ffdf}
+.filter-dot{box-shadow:0 0 0 3px rgba(255,255,255,.12),0 0 12px currentColor}
+.local-note{
+ color:#d5cfee;background:rgba(255,255,255,.085);
+ border-color:rgba(255,255,255,.15);border-radius:15px;
+}
+.local-note strong{color:#fff}
+.side-bottom .nav-button{border:1px solid rgba(255,255,255,.10)}
+.brand-mark{
+ background:linear-gradient(145deg,#ffbd78,#f07da9 52%,#9278f3);
+ box-shadow:0 8px 22px rgba(236,120,169,.30);
+}
+/* Zone principale : fond pastel multicolore */
+.main{background:transparent}
+.hero{padding-top:18px}
+.hero-inner{
+ background:
+  radial-gradient(ellipse at 12% 105%,rgba(81,205,190,.22),transparent 38%),
+  radial-gradient(ellipse at 95% 0%,rgba(255,142,181,.25),transparent 40%),
+  linear-gradient(118deg,#171a42 0%,#39306f 48%,#653d79 100%);
+}
+.hero-inner:after{
+ background:radial-gradient(circle,rgba(255,153,194,.36),rgba(141,126,255,.13) 43%,transparent 70%);
+}
+.exam-pill{background:linear-gradient(110deg,#f08ab1,#a17cf0);border-color:rgba(255,255,255,.25)}
+.hero-ring{background:conic-gradient(#ffbd7b var(--progress),rgba(255,255,255,.16) 0)}
+.hero-mini-track span{background:linear-gradient(90deg,#ffbd7b,#ff8fb7,#b69aff,#77d9ca)}
+.hero-actions-row .action-button.main-action{
+ color:#34244d;background:linear-gradient(110deg,#ffe18b,#ff9fc0 52%,#c2a6ff);
+ box-shadow:0 9px 24px rgba(244,145,183,.27);
+}
+/* Barre de navigation des dates */
+.toolbar{
+ width:calc(100% - 68px);max-width:1532px;
+ margin:14px auto 17px;padding:14px 17px;
+ border:1px solid rgba(145,119,212,.18);border-radius:20px;
+ background:linear-gradient(105deg,rgba(255,230,241,.94),rgba(235,232,255,.96) 48%,rgba(224,246,255,.94));
+ box-shadow:0 10px 26px rgba(90,69,151,.08);
+}
+:root[data-theme="dark"] .toolbar{
+ background:linear-gradient(105deg,rgba(73,43,76,.85),rgba(45,42,83,.92) 48%,rgba(35,63,82,.85));
+ border-color:rgba(190,166,255,.18);
+}
+.date-nav-button,.today-button,.date-jump{
+ border-color:color-mix(in srgb,var(--accent) 23%,var(--line));
+ box-shadow:0 4px 12px rgba(94,71,160,.08);
+}
+.date-nav-button:hover,.today-button:hover{background:var(--accent-soft);color:var(--accent)}
+.view-switch{background:rgba(117,88,190,.13)}
+.view-switch button.active{
+ color:#fff;background:linear-gradient(110deg,#7f68e5,#b16cc3);
+ box-shadow:0 4px 12px rgba(105,79,177,.24);
+}
+:root[data-theme="dark"] .view-switch button.active{color:#fff}
+/* Les jours ont chacun leur couleur : violet, bleu, turquoise, vert, or, corail, rose */
+.week-scroll{
+ padding:5px 5px 17px;
+ scrollbar-color:#a998e8 transparent;
+}
+.week-scroll::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#9279eb,#ee91b7,#63bfb0)}
+.week-strip{gap:15px;padding:3px 4px 8px}
+.week-strip .day{flex-basis:clamp(290px,27vw,355px)}
+.day{
+ --day-accent:#9279eb;
+ position:relative;isolation:isolate;overflow:hidden;
+ padding:14px 13px 12px;
+ border:1px solid color-mix(in srgb,var(--day-accent) 42%,var(--line));
+ border-radius:21px;
+ background:
+  radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--day-accent) 19%,transparent),transparent 58%),
+  linear-gradient(155deg,color-mix(in srgb,var(--day-accent) 17%,var(--surface)),color-mix(in srgb,var(--day-accent) 8%,var(--surface)) 62%,var(--surface));
+ box-shadow:0 12px 27px color-mix(in srgb,var(--day-accent) 12%,transparent),var(--shadow);
+ transition:transform .22s,border-color .22s,box-shadow .22s,background .22s;
+}
+.day:before{
+ content:"";position:absolute;z-index:-1;left:15px;right:15px;top:0;height:5px;
+ border-radius:0 0 99px 99px;
+ background:linear-gradient(90deg,var(--day-accent),color-mix(in srgb,var(--day-accent) 45%,#fff));
+ box-shadow:0 3px 12px color-mix(in srgb,var(--day-accent) 30%,transparent);
+}
+.day:after{
+ content:"";position:absolute;z-index:-1;right:-46px;top:28px;width:130px;height:130px;
+ border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--day-accent) 11%,transparent),transparent 70%);
+ pointer-events:none;
+}
+.day:hover{
+ transform:translateY(-3px);
+ border-color:color-mix(in srgb,var(--day-accent) 60%,var(--line));
+ box-shadow:0 18px 34px color-mix(in srgb,var(--day-accent) 18%,transparent),var(--shadow-hover);
+}
+.day.today{
+ border:2px solid color-mix(in srgb,var(--day-accent) 75%,#fff);
+ box-shadow:0 0 0 4px color-mix(in srgb,var(--day-accent) 15%,transparent),0 17px 36px color-mix(in srgb,var(--day-accent) 22%,transparent);
+}
+.day.today:before{height:7px;left:0;right:0;border-radius:0;background:linear-gradient(90deg,var(--day-accent),#fff,var(--day-accent))}
+.day-head{
+ position:relative;align-items:center;padding:5px 2px 12px;margin:2px 0 9px;
+ border-bottom:1px solid color-mix(in srgb,var(--day-accent) 28%,var(--line));
+}
+.day-name{
+ padding:5px 9px;border-radius:99px;
+ color:color-mix(in srgb,var(--day-accent) 80%,var(--ink));
+ background:color-mix(in srgb,var(--day-accent) 18%,var(--surface));
+ font-size:10px;font-weight:900;letter-spacing:.08em;
+}
+.day-number{
+ display:grid;place-items:center;min-width:36px;height:36px;padding:0 7px;
+ border-radius:13px;color:#fff!important;
+ background:linear-gradient(145deg,var(--day-accent),color-mix(in srgb,var(--day-accent) 65%,#4a3a87));
+ box-shadow:0 5px 12px color-mix(in srgb,var(--day-accent) 26%,transparent);
+ font-size:16px;font-weight:900;
+}
+.day.today .day-number{background:linear-gradient(145deg,var(--day-accent),#483a91);color:#fff}
+.class-tag{
+ color:#fff;background:linear-gradient(110deg,#f2a65c,#e77991);
+ font-size:9px;padding:5px 9px;box-shadow:0 3px 9px rgba(222,133,98,.18);
+}
+.day-total{
+ display:inline-flex;align-items:center;width:fit-content;max-width:100%;
+ padding:6px 9px;margin:1px 0 9px;border-radius:10px;
+ color:color-mix(in srgb,var(--day-accent) 76%,var(--ink));
+ background:color-mix(in srgb,var(--day-accent) 15%,var(--surface));
+ font-size:9px;font-weight:800;
+}
+.slot-group{margin:10px 0 14px}
+.slot-heading{
+ border-bottom:1px solid color-mix(in srgb,var(--day-accent) 24%,var(--line));
+ padding:5px 3px 8px;
+}
+.slot-name{font-size:10px;font-weight:900;letter-spacing:.10em}
+.slot-morning .slot-name:before{content:"☀";margin-right:7px;color:#e3a23f;font-size:12px}
+.slot-afternoon .slot-name:before{content:"✦";margin-right:7px;color:#e27f9c;font-size:11px}
+.slot-evening .slot-name:before{content:"☾";margin-right:7px;color:#8d78e8;font-size:12px}
+.slot-class .slot-name:before{content:"▣";margin-right:7px;color:#4c9fca;font-size:10px}
+/* Cartes de révision : une vraie couleur par matière */
+.task-card{
+ --task-color:#8c78d8;
+ position:relative;overflow:hidden;
+ padding:13px 12px 12px;margin:9px 0;
+ border:1px solid color-mix(in srgb,var(--task-color) 38%,var(--line));
+ border-left:6px solid var(--task-color)!important;
+ border-radius:15px;
+ background:
+  radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--task-color) 17%,transparent),transparent 64%),
+  linear-gradient(115deg,color-mix(in srgb,var(--task-color) 24%,var(--surface)),color-mix(in srgb,var(--task-color) 13%,var(--surface)) 72%);
+ box-shadow:0 5px 13px color-mix(in srgb,var(--task-color) 13%,transparent);
+ transition:transform .2s,box-shadow .2s,opacity .2s,filter .2s;
+}
+.task-card:hover{
+ transform:translateY(-3px) scale(1.008);
+ border-color:color-mix(in srgb,var(--task-color) 58%,var(--line));
+ box-shadow:0 12px 22px color-mix(in srgb,var(--task-color) 21%,transparent);
+ filter:saturate(1.08);
+}
+.task-title{font-size:12px;font-weight:850;line-height:1.42;color:var(--ink)}
+.task-check{
+ width:27px;height:27px;flex:0 0 27px;border-radius:9px;
+ border:2px solid color-mix(in srgb,var(--task-color) 72%,var(--line));
+ background:var(--surface);
+ box-shadow:0 2px 7px color-mix(in srgb,var(--task-color) 17%,transparent);
+}
+.task-check:checked{background:linear-gradient(145deg,#4dd7a6,#239c78);border-color:#239c78}
+.task-meta{margin:9px 0 0 37px;gap:7px}
+.duration{
+ color:color-mix(in srgb,var(--task-color) 78%,var(--ink));
+ background:color-mix(in srgb,var(--task-color) 17%,var(--surface));
+ border:1px solid color-mix(in srgb,var(--task-color) 18%,transparent);
+ font-size:10px;font-weight:850;padding:4px 8px;
+}
+.task-subject{
+ color:color-mix(in srgb,var(--task-color) 78%,var(--ink));
+ background:color-mix(in srgb,var(--task-color) 23%,var(--surface));
+ border:1px solid color-mix(in srgb,var(--task-color) 20%,transparent);
+ border-radius:99px;padding:4px 8px;font-size:9px;font-weight:900;
+}
+.task-description{font-size:10px;line-height:1.5;margin:8px 0 0 37px;color:color-mix(in srgb,var(--ink) 78%,var(--muted))}
+.task-card.done{
+ opacity:.58;filter:saturate(.58);
+ background:color-mix(in srgb,var(--task-color) 10%,var(--surface));
+ border-left-color:color-mix(in srgb,var(--task-color) 60%,var(--muted))!important;
+}
+.task-card.done .task-title{text-decoration-color:var(--muted)}
+.task-card.class-event{
+ border:1px dashed #7e9bc9!important;border-left:6px solid #6f8fc7!important;
+ background:linear-gradient(115deg,#dceaff,#e9e4ff 75%);
+ box-shadow:0 5px 13px rgba(104,132,195,.13);
+}
+:root[data-theme="dark"] .task-card.class-event{background:linear-gradient(115deg,#273b5b,#342e55);border-color:#728bc0!important}
+.class-marker{background:linear-gradient(110deg,#7195d6,#9b83d7);color:#fff;padding:5px 8px}
+.add-day{
+ color:color-mix(in srgb,var(--day-accent) 78%,var(--ink));
+ border:1.5px dashed color-mix(in srgb,var(--day-accent) 54%,var(--line));
+ background:color-mix(in srgb,var(--day-accent) 10%,transparent);
+ border-radius:12px;font-size:10px;font-weight:850;
+}
+.add-day:hover{
+ color:#fff;background:linear-gradient(110deg,var(--day-accent),color-mix(in srgb,var(--day-accent) 68%,#5b4aa5));
+ border-color:transparent;box-shadow:0 7px 15px color-mix(in srgb,var(--day-accent) 22%,transparent);
+}
+.empty-day{
+ padding:16px 9px;border-radius:12px;
+ background:color-mix(in srgb,var(--day-accent) 9%,transparent);
+ color:color-mix(in srgb,var(--day-accent) 60%,var(--muted));
+}
+.pending{
+ color:#a35b22;background:linear-gradient(110deg,#fff0d6,#ffe3e8);
+ border:1px dashed #e6a05d;border-radius:12px;
+}
+:root[data-theme="dark"] .pending{color:#ffd49c;background:#493343;border-color:#bc8a65}
+/* Vue progression : cartes lumineuses et différenciées */
+.progress-card{
+ background:
+  radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--subject-color) 19%,transparent),transparent 58%),
+  linear-gradient(145deg,color-mix(in srgb,var(--subject-color) 15%,var(--surface)),var(--surface));
+ border:1px solid color-mix(in srgb,var(--subject-color) 42%,var(--line));
+ border-top:5px solid var(--subject-color);border-radius:20px;
+ box-shadow:0 10px 25px color-mix(in srgb,var(--subject-color) 12%,transparent);
+}
+.progress-title{color:var(--ink);font-weight:900}
+.progress-track{background:color-mix(in srgb,var(--subject-color) 17%,var(--surface-3));height:12px}
+.progress-fill{box-shadow:0 2px 10px color-mix(in srgb,var(--subject-color) 38%,transparent)}
+.progress-percent{font-weight:750}
+.footer-note{
+ padding:13px 15px;border:1px solid color-mix(in srgb,var(--accent) 17%,var(--line));
+ border-radius:14px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));
+}
+.toast{background:linear-gradient(110deg,#5b4bc3,#a35eae,#db779a);box-shadow:0 12px 28px rgba(91,75,195,.28)}
+@media(max-width:760px){
+ .toolbar{width:calc(100% - 24px);margin:10px auto 14px;padding:12px;border-radius:17px}
+ .week-strip{gap:12px}
+ .week-strip .day{flex-basis:min(88vw,350px)}
+ .day{padding:13px 12px 11px}
+}
+@media(max-width:430px){
+ .toolbar{width:calc(100% - 20px)}
+ .day{border-radius:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ .day,.task-card,.progress-card{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1088,6 +1399,8 @@ function handleDayDrop(day,event) {
 }
 function makeDayColumn(date,view) {
  const day=makeElement("section","day"+(date===localDate(new Date())?" today":""));day.dataset.date=date;
+ const dayPalette=["#dc70a8","#8d78e8","#4d9fe6","#35ad9a","#80ad55","#e2a33e","#ed806b"];
+ day.style.setProperty("--day-accent",dayPalette[parseDate(date).getDay()]);
  const head=makeElement("div","day-head");
  const dayName=makeElement("span","day-name",parseDate(date).toLocaleDateString("fr-FR",{weekday:view==="day"?"long":"short"}));
  const dateNumber=makeElement("span","day-number",parseDate(date).toLocaleDateString("fr-FR",{day:"numeric",month:view==="day"?"long":"short"}));
