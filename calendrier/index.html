@@ -563,6 +563,114 @@ button:active:not(:disabled){transform:scale(.96)!important}
  .task-card,.task-card.just-completed,.progress-fill:after{animation:none!important}
 }
 
+
+/* ===== Direction artistique : cockpit de révision ===== */
+.hero{padding:20px clamp(14px,2.5vw,34px) 10px}
+.hero-inner{
+ position:relative;isolation:isolate;overflow:hidden;
+ padding:27px clamp(20px,3vw,38px) 25px;min-height:250px;
+ border:1px solid rgba(255,255,255,.14);border-radius:29px;
+ color:#fff;
+ background:
+  radial-gradient(ellipse at 78% 12%,rgba(154,125,255,.30),transparent 34%),
+  radial-gradient(ellipse at 98% 90%,rgba(255,122,165,.20),transparent 35%),
+  linear-gradient(118deg,#11162f 0%,#222347 48%,#402b58 100%);
+ box-shadow:0 24px 60px rgba(34,28,83,.19),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.hero-inner:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.34;
+ background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+ background-size:34px 34px;
+ mask-image:linear-gradient(110deg,#000 0%,rgba(0,0,0,.7) 52%,transparent 100%);
+}
+.hero-inner:after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ width:470px;height:470px;right:-125px;bottom:-330px;border-radius:50%;
+ background:radial-gradient(circle,rgba(180,147,255,.38),rgba(255,129,181,.10) 43%,transparent 70%);
+ filter:blur(2px);animation:hero-aurora 12s ease-in-out infinite alternate;
+}
+.hero-top,.hero-bottom,.hero-actions-row{position:relative;z-index:1}
+.eyebrow{color:rgba(235,235,255,.76);font-size:10px;letter-spacing:.16em}
+.exam-pill{
+ color:#fff;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.19);
+ border-radius:999px;padding:8px 13px;font-size:10px;letter-spacing:.06em;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.10);backdrop-filter:blur(12px);
+}
+.sidebar-toggle,.mobile-menu{
+ color:#f0edff;background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.20);
+}
+.sidebar-toggle:hover,.mobile-menu:hover{background:rgba(255,255,255,.17)}
+.hero-bottom{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,390px);
+ align-items:center;gap:clamp(22px,4vw,58px);margin-top:25px;
+}
+.hero-copy{min-width:0}
+.hero-title{color:#fff;font-size:clamp(30px,3.5vw,46px);font-weight:880;letter-spacing:-.06em;line-height:1.02}
+.hero-caption{max-width:510px;color:rgba(226,228,250,.72);font-size:13px;line-height:1.65;margin-top:12px}
+.hero-spotlight{
+ position:relative;z-index:1;padding:17px 18px 15px;border-radius:21px;
+ border:1px solid rgba(255,255,255,.17);background:rgba(255,255,255,.085);
+ box-shadow:0 12px 32px rgba(5,7,28,.16),inset 0 1px 0 rgba(255,255,255,.12);
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+.hero-spotlight-top,.hero-spotlight-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hero-spotlight-top{color:rgba(236,234,255,.67);font-size:9px;font-weight:850;letter-spacing:.15em}
+.hero-live{display:inline-flex;align-items:center;gap:6px;color:#b8f1d8;font-size:8px;letter-spacing:.12em}
+.hero-live i{width:6px;height:6px;border-radius:50%;background:#70e1ae;box-shadow:0 0 0 4px rgba(112,225,174,.13),0 0 12px rgba(112,225,174,.7)}
+.hero-spotlight-main{display:flex;align-items:center;gap:19px;margin:15px 0 14px}
+.hero-ring{
+ --progress:0%;position:relative;isolation:isolate;display:grid;place-items:center;
+ flex:0 0 86px;width:86px;height:86px;border-radius:50%;
+ background:conic-gradient(#c0aaff var(--progress),rgba(255,255,255,.13) 0);
+ box-shadow:0 0 26px rgba(173,146,255,.15);
+}
+.hero-ring:before{content:"";position:absolute;inset:7px;z-index:-1;border-radius:50%;background:#292647;border:1px solid rgba(255,255,255,.13)}
+.hero-ring span{font-size:19px;font-weight:900;letter-spacing:-.04em;color:#fff}
+.hero-stats{display:grid;gap:13px;min-width:0}
+.hero-stat{display:grid;gap:3px}
+.hero-stat span{font-size:8px;font-weight:800;letter-spacing:.12em;color:rgba(226,228,250,.60)}
+.hero-stat strong{font-size:19px;font-weight:850;letter-spacing:-.04em;color:#fff;line-height:1.1}
+.hero-spotlight-footer{font-size:10px;color:rgba(226,228,250,.66);margin-bottom:8px}
+.hero-spotlight-footer strong{font-size:10px;color:#fff;font-weight:800}
+.hero-mini-track{height:5px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.hero-mini-track span{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#9c8bff,#f0a2c6);box-shadow:0 0 12px rgba(190,157,255,.45);transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.hero-actions-row{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin-top:17px}
+.hero-actions-row .action-button{
+ min-height:44px;padding:10px 15px;border-radius:13px;color:#f3f0ff;
+ border:1px solid rgba(255,255,255,.19);background:rgba(255,255,255,.09);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(10px);
+}
+.hero-actions-row .action-button:hover{background:rgba(255,255,255,.17);box-shadow:0 8px 20px rgba(5,7,28,.18)}
+.hero-actions-row .action-button.main-action{
+ color:#28203d;border:0;background:linear-gradient(115deg,#f8d17e,#f4a1b7);
+ box-shadow:0 8px 22px rgba(244,161,183,.22);
+}
+.hero-actions-row .action-button.main-action:hover{background:linear-gradient(115deg,#ffe09a,#ffb2c8)}
+.day.today{background:linear-gradient(155deg,color-mix(in srgb,var(--accent-soft) 46%,var(--surface)),var(--surface) 72%)}
+.day.today .day-head{border-bottom-color:color-mix(in srgb,var(--accent) 25%,var(--line))}
+@keyframes hero-aurora{from{transform:translate3d(-18px,-8px,0) scale(.92);opacity:.7}to{transform:translate3d(12px,4px,0) scale(1.08);opacity:1}}
+@media(max-width:1000px){.hero-bottom{grid-template-columns:minmax(0,1fr) minmax(275px,350px);gap:22px}}
+@media(max-width:850px){.hero-bottom{grid-template-columns:1fr}.hero-spotlight{max-width:430px}}
+@media(max-width:760px){
+ .hero{padding:12px 12px 7px}
+ .hero-inner{padding:21px 18px 19px;border-radius:23px}
+ .hero-bottom{gap:19px;margin-top:22px}
+ .hero-title{font-size:clamp(29px,7vw,37px)}
+ .hero-caption{font-size:12px;margin-top:9px}
+ .hero-spotlight{max-width:100%}
+ .hero-actions-row{margin-top:14px}
+ .hero-actions-row button{min-height:47px}
+}
+@media(max-width:430px){
+ .hero-inner{padding:19px 15px 16px}
+ .hero-spotlight{padding:14px}
+ .hero-spotlight-main{gap:14px;margin:13px 0}
+ .hero-ring{flex-basis:76px;width:76px;height:76px}
+ .hero-stat strong{font-size:17px}
+ .hero-stat span{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){.hero-inner:after{animation:none}.hero-mini-track span{transition:none}}
+
 </style>
 </head>
 <body>
@@ -595,9 +703,21 @@ button:active:not(:disabled){transform:scale(.96)!important}
         <span class="exam-pill">EXAMENS · 25–30 JANVIER 2027</span>
       </div>
       <div class="hero-bottom">
-        <div><h1 class="hero-title" id="page-title">Planning de révision</h1><p class="hero-caption" id="page-caption">Du 10 décembre au 21 janvier · séances réparties entre matin, après-midi et soir.</p></div>
-        <div class="hero-actions" id="calendar-actions"><button class="action-button" id="undo-top" disabled>↶ Annuler <span style="opacity:.7">⌘ Z</span></button><button class="action-button main-action" id="add-top">＋ Nouveau bloc</button></div>
+        <div class="hero-copy"><h1 class="hero-title" id="page-title">Planning de révision</h1><p class="hero-caption" id="page-caption">Du 10 décembre au 21 janvier · séances réparties entre matin, après-midi et soir.</p></div>
+        <section class="hero-spotlight" aria-label="Progression globale et compte à rebours des examens">
+          <div class="hero-spotlight-top"><span>TA TRAJECTOIRE</span><span class="hero-live"><i></i> EN ROUTE</span></div>
+          <div class="hero-spotlight-main">
+            <div class="hero-ring" id="hero-ring"><span id="hero-percent">0%</span></div>
+            <div class="hero-stats">
+              <div class="hero-stat"><span>AVANT LES EXAMENS</span><strong id="hero-days">J-47</strong></div>
+              <div class="hero-stat"><span>SÉANCES VALIDÉES</span><strong id="hero-completed">0 / 0</strong></div>
+            </div>
+          </div>
+          <div class="hero-spotlight-footer"><span>Encore à valider</span><strong id="hero-remain">0 séance</strong></div>
+          <div class="hero-mini-track"><span id="hero-track"></span></div>
+        </section>
       </div>
+      <div class="hero-actions hero-actions-row" id="calendar-actions"><button class="action-button" id="undo-top" disabled>↶ Annuler <span style="opacity:.7">⌘ Z</span></button><button class="action-button main-action" id="add-top">＋ Nouveau bloc</button></div>
     </div>
   </header>
   <div id="calendar-panel">
@@ -919,7 +1039,7 @@ function makeTaskCard(task) {
  else {
   const check=document.createElement("input");check.type="checkbox";check.className="task-check";check.checked=!!task.done;check.setAttribute("aria-label","Marquer comme terminé");
   check.addEventListener("click",event=>event.stopPropagation());
-  check.addEventListener("change",event=>{event.stopPropagation();remember();task.done=check.checked;card.classList.toggle("done",task.done);if(task.done){card.classList.remove("just-completed");void card.offsetWidth;card.classList.add("just-completed");showToast("Séance validée · bien joué !");setTimeout(()=>card.classList.remove("just-completed"),700);}else{showToast("Séance rouverte");}persist();if(task.done&&task.date<localDate(new Date())){const remaining=sortedTasks(task.date).filter(item=>item.kind!=="class"&&!item.done);if(!remaining.length){const day=card.closest(".day");if(day)day.remove();}}if(activePanel==="progress")renderProgress();});
+  check.addEventListener("change",event=>{event.stopPropagation();remember();task.done=check.checked;card.classList.toggle("done",task.done);if(task.done){card.classList.remove("just-completed");void card.offsetWidth;card.classList.add("just-completed");showToast("Séance validée · bien joué !");setTimeout(()=>card.classList.remove("just-completed"),700);}else{showToast("Séance rouverte");}persist();updateHeroStats();if(task.done&&task.date<localDate(new Date())){const remaining=sortedTasks(task.date).filter(item=>item.kind!=="class"&&!item.done);if(!remaining.length){const day=card.closest(".day");if(day)day.remove();}}if(activePanel==="progress")renderProgress();});
   top.append(check);
  }
  top.append(title);card.append(top);
@@ -1050,7 +1170,22 @@ function renderProgress() {
   card.append(top,track,makeElement("div","progress-percent",pct+" % du premier passage · "+reminders+" rappels prévus"));grid.append(card);
  }
 }
-function renderAll() {renderFilters();updateNav();renderCalendar();renderProgress();updateUndoButtons();}
+function updateHeroStats() {
+ const studyTasks=tasks.filter(task=>task.kind!=="class");
+ const done=studyTasks.filter(task=>task.done).length;
+ const total=studyTasks.length;
+ const percent=total?Math.round(done/total*100):0;
+ const todayMs=Date.parse(localDate(new Date())+"T00:00:00");
+ const examMs=Date.parse("2027-01-25T00:00:00");
+ const days=Math.ceil((examMs-todayMs)/86400000);
+ $("hero-percent").textContent=percent+"%";
+ $("hero-completed").textContent=done+" / "+total;
+ $("hero-days").textContent=days>0?"J-"+days:days===0?"Aujourd'hui":"En cours";
+ $("hero-remain").textContent=(total-done)+" séance"+(total-done>1?"s":"");
+ $("hero-ring").style.setProperty("--progress",percent+"%");
+ $("hero-track").style.width=percent+"%";
+}
+function renderAll() {updateHeroStats();renderFilters();updateNav();renderCalendar();renderProgress();updateUndoButtons();}
 function changeDate(direction) {selectedDate=addDays(selectedDate,direction*(viewMode==="day"?1:7));persist();renderCalendar();}
 function openNewTask(date) {
  $("task-form").reset();$("edit-id").value="";$("modal-title").textContent="Nouveau bloc de travail";$("modal-subtitle").textContent="Définis le contenu de ta séance.";
