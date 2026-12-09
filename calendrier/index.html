@@ -470,7 +470,7 @@ function applyExamPlanRevision() {
  if(examPlanRevision>=1)return;
  const completionKey=task=>task.category+"|"+String(task.title||"").trim().toLocaleLowerCase("fr-FR");
  const completed=new Set(tasks.filter(task=>task.done&&task.kind!=="class").map(completionKey));
- const custom=tasks.filter(task=>!/^p\\d+$/.test(String(task.id))&&!String(task.id).startsWith("plan7-"));
+ const custom=tasks.filter(task=>!/^p\d+$/.test(String(task.id))&&!String(task.id).startsWith("plan7-"));
  const next=clone(SEED).map(task=>({...task,done:!!task.done||completed.has(completionKey(task))}));
  const nextKeys=new Set(next.map(task=>task.category+"|"+task.date+"|"+task.title.trim().toLocaleLowerCase("fr-FR")));
  const preserved=custom.filter(task=>!nextKeys.has(task.category+"|"+task.date+"|"+task.title.trim().toLocaleLowerCase("fr-FR")));
