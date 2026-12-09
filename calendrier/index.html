@@ -1492,6 +1492,103 @@ body{
 @media(max-width:430px){.toolbar{width:calc(100% - 20px)}.day{border-radius:16px}}
 @media(prefers-reduced-motion:reduce){.hero-inner:after{animation:none}.day,.task-card,.progress-card{transition:none!important}}
 
+
+/* ===== Ambiance hebdomadaire plus colorée + compagnon de révision ===== */
+:root{--week-a:#8ed8ca;--week-b:#9cc9e1;--week-c:#e0b486}
+body{
+ background:
+  radial-gradient(ellipse at 8% 7%,color-mix(in srgb,var(--week-a) 46%,transparent),transparent 35rem),
+  radial-gradient(ellipse at 94% 17%,color-mix(in srgb,var(--week-b) 43%,transparent),transparent 34rem),
+  radial-gradient(ellipse at 58% 100%,color-mix(in srgb,var(--week-c) 27%,transparent),transparent 42rem),
+  var(--bg);
+ background-attachment:fixed;
+}
+:root[data-theme="dark"] body{
+ background:
+  radial-gradient(ellipse at 8% 7%,color-mix(in srgb,var(--week-a) 16%,transparent),transparent 35rem),
+  radial-gradient(ellipse at 94% 17%,color-mix(in srgb,var(--week-b) 15%,transparent),transparent 34rem),
+  radial-gradient(ellipse at 58% 100%,color-mix(in srgb,var(--week-c) 10%,transparent),transparent 42rem),
+  var(--bg);
+ background-attachment:fixed;
+}
+.toolbar{
+ background:linear-gradient(115deg,color-mix(in srgb,var(--week-a) 19%,var(--surface)),color-mix(in srgb,var(--week-b) 15%,var(--surface)));
+ border-color:color-mix(in srgb,var(--week-a) 34%,var(--line));
+}
+.week-mood-label{
+ display:inline-flex;align-items:center;white-space:nowrap;margin-left:2px;padding:6px 9px;
+ border:1px solid color-mix(in srgb,var(--week-a) 45%,var(--line));border-radius:999px;
+ color:color-mix(in srgb,#205a61 78%,var(--ink));
+ background:linear-gradient(110deg,color-mix(in srgb,var(--week-a) 38%,var(--surface)),color-mix(in srgb,var(--week-b) 30%,var(--surface)));
+ font-size:9px;font-weight:850;letter-spacing:.025em;
+}
+:root[data-theme="dark"] .week-mood-label{color:#d8f1eb;border-color:#ffffff20}
+.day{
+ border-color:color-mix(in srgb,var(--day-accent) 42%,var(--line));
+ background:linear-gradient(150deg,color-mix(in srgb,var(--day-accent) 17%,var(--surface)),color-mix(in srgb,var(--week-b) 7%,var(--surface)) 74%);
+}
+.day:before{height:5px;background:linear-gradient(90deg,var(--day-accent),color-mix(in srgb,var(--week-b) 58%,var(--day-accent)))}
+.day.today{
+ background:linear-gradient(150deg,color-mix(in srgb,var(--day-accent) 24%,var(--surface)),color-mix(in srgb,var(--week-a) 9%,var(--surface)) 76%);
+}
+.day-name{background:color-mix(in srgb,var(--day-accent) 22%,var(--surface))}
+.task-card{
+ border-color:color-mix(in srgb,var(--task-color) 35%,var(--line));
+ background:linear-gradient(112deg,color-mix(in srgb,var(--task-color) 17%,var(--surface)),color-mix(in srgb,var(--week-a) 5%,var(--surface)) 88%);
+ box-shadow:0 4px 11px color-mix(in srgb,var(--task-color) 8%,transparent);
+}
+.task-card:hover{box-shadow:0 8px 18px color-mix(in srgb,var(--task-color) 17%,transparent)}
+.duration,.task-subject{
+ background:color-mix(in srgb,var(--task-color) 21%,var(--surface));
+ border-color:color-mix(in srgb,var(--task-color) 30%,var(--line));
+}
+.progress-card{
+ background:linear-gradient(145deg,color-mix(in srgb,var(--subject-color) 14%,var(--surface)),color-mix(in srgb,var(--week-b) 5%,var(--surface)) 78%);
+}
+.hero-copy{display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,24px)}
+.hero-copy-text{flex:1;min-width:0}
+.mascot-dock{
+ flex:0 0 150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+ margin:0 5px 0 0;position:relative;isolation:isolate;
+}
+.mascot-speech{
+ position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:3px;
+ width:100%;padding:8px 10px;border:1px solid rgba(255,255,255,.48);border-radius:13px;
+ background:linear-gradient(135deg,rgba(242,250,245,.97),rgba(226,242,238,.94));
+ color:#24545a;text-align:center;box-shadow:0 5px 15px rgba(8,31,37,.12);
+ font-size:10px;font-weight:800;line-height:1.25;
+}
+.mascot-speech:after{
+ content:"";position:absolute;left:calc(50% - 6px);bottom:-6px;width:10px;height:10px;
+ background:#e5f3ee;border-right:1px solid rgba(255,255,255,.48);border-bottom:1px solid rgba(255,255,255,.48);
+ transform:rotate(45deg);
+}
+.mascot-kicker{font-size:7px;letter-spacing:.13em;color:#6b9993;font-weight:900}
+.mascot-art{
+ position:relative;z-index:1;width:132px;height:110px;overflow:visible;
+ filter:drop-shadow(0 8px 9px rgba(6,30,36,.18));
+ animation:mascot-float 4s ease-in-out infinite;
+}
+.mascot-dock[data-level="complete"] .mascot-art{filter:drop-shadow(0 0 13px rgba(230,189,134,.42))}
+@keyframes mascot-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(max-width:1000px){.hero-copy{max-width:760px}.mascot-dock{flex-basis:142px}}
+@media(max-width:760px){
+ .hero-copy{gap:8px}
+ .mascot-dock{flex-basis:116px;margin-right:0}
+ .mascot-art{width:108px;height:94px}
+ .mascot-speech{font-size:9px;padding:7px 8px}
+ .week-mood-label{font-size:8px;padding:5px 7px}
+}
+@media(max-width:430px){
+ .hero-copy{align-items:flex-start}
+ .mascot-dock{flex-basis:88px;margin-top:3px}
+ .mascot-art{width:84px;height:76px}
+ .mascot-speech{padding:7px 6px;font-size:8px}
+ .mascot-kicker{display:none}
+ .week-mood-label{white-space:normal;max-width:94px;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.mascot-art{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -1524,7 +1621,43 @@ body{
         <span class="exam-pill">EXAMENS · 25–30 JANVIER 2027</span>
       </div>
       <div class="hero-bottom">
-        <div class="hero-copy"><h1 class="hero-title" id="page-title">Planning de révision</h1><p class="hero-caption" id="page-caption">Du 10 décembre au 21 janvier · séances réparties entre matin, après-midi et soir.</p></div>
+        <div class="hero-copy">
+          <div class="hero-copy-text">
+            <h1 class="hero-title" id="page-title">Planning de révision</h1>
+            <p class="hero-caption" id="page-caption">Du 10 décembre au 21 janvier · séances réparties entre matin, après-midi et soir.</p>
+          </div>
+          <div class="mascot-dock" id="mascot-dock" data-level="start" role="group" aria-label="Ton compagnon de révision">
+            <div class="mascot-speech"><span class="mascot-kicker">TON COMPAGNON</span><span id="mascot-message" aria-live="polite">On commence à ton rythme.</span></div>
+            <svg class="mascot-art" viewBox="0 0 180 150" role="img" aria-labelledby="mascot-svg-title">
+              <title id="mascot-svg-title">Petite mascotte axolotl qui tient un livre</title>
+              <defs>
+                <linearGradient id="mascot-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#83d8c6"/><stop offset="1" stop-color="#31958f"/></linearGradient>
+                <linearGradient id="mascot-book" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7bd87"/><stop offset="1" stop-color="#c88c58"/></linearGradient>
+              </defs>
+              <ellipse cx="90" cy="137" rx="43" ry="7" fill="#0b2830" opacity=".22"/>
+              <g fill="none" stroke="#69c7b5" stroke-width="8" stroke-linecap="round">
+                <path d="M49 66 29 43 M47 77 19 68 M49 89 25 101"/>
+                <path d="m131 66 20-23 m-18 34 28-9 m-30 21 24 12"/>
+              </g>
+              <g fill="#e6b987">
+                <circle cx="29" cy="43" r="5"/><circle cx="19" cy="68" r="5"/><circle cx="25" cy="101" r="5"/>
+                <circle cx="151" cy="43" r="5"/><circle cx="161" cy="68" r="5"/><circle cx="155" cy="101" r="5"/>
+              </g>
+              <path d="M52 119C39 106 39 82 47 62 55 43 70 34 90 34s35 9 43 28c8 20 8 44-5 57-13 13-63 13-76 0Z" fill="url(#mascot-body)" stroke="#225c65" stroke-width="3"/>
+              <path d="M59 111c-8 3-13 9-14 16 10 2 19-1 25-8m51-8c8 3 13 9 14 16-10 2-19-1-25-8" fill="#48a99d" stroke="#225c65" stroke-width="2.5" stroke-linecap="round"/>
+              <ellipse cx="74" cy="70" rx="4" ry="5.5" fill="#173c4a"/>
+              <ellipse cx="106" cy="70" rx="4" ry="5.5" fill="#173c4a"/>
+              <path d="M82 82q8 8 16 0" fill="none" stroke="#225c65" stroke-width="2.8" stroke-linecap="round"/>
+              <ellipse cx="62" cy="82" rx="8" ry="5" fill="#e7a58d" opacity=".8"/>
+              <ellipse cx="118" cy="82" rx="8" ry="5" fill="#e7a58d" opacity=".8"/>
+              <path d="M54 98q17-9 36 3 19-12 36-3v26q-18-8-36 4-18-12-36-4Z" fill="url(#mascot-book)" stroke="#805d43" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M90 101v29" stroke="#805d43" stroke-width="2.5"/>
+              <path d="M59 103q14-5 27 3v15q-13-7-27-4Zm62 0q-14-5-27 3v15q13-7 27-4Z" fill="#fff1d9" opacity=".95"/>
+              <path d="m139 23 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#e8bd86"/>
+              <circle cx="39" cy="26" r="3" fill="#9adfce"/>
+            </svg>
+          </div>
+        </div>
         <section class="hero-spotlight" aria-label="Progression globale et compte à rebours des examens">
           <div class="hero-spotlight-top"><span>TA TRAJECTOIRE</span><span class="hero-live"><i></i> EN ROUTE</span></div>
           <div class="hero-spotlight-main">
@@ -1547,7 +1680,7 @@ body{
         <button class="date-nav-button" id="previous" aria-label="Période précédente">‹</button>
         <button class="date-nav-button" id="next" aria-label="Période suivante">›</button>
         <button class="today-button" id="today">Aujourd'hui</button>
-        <h2 class="range-title" id="range-title"></h2>
+        <h2 class="range-title" id="range-title"></h2><span class="week-mood-label" id="week-mood-label">Ambiance · Lagon</span>
       </div>
       <div class="toolbar-right">
         <div class="view-switch" role="group" aria-label="Type de calendrier"><button id="week-mode" class="active">Continu</button><button id="day-mode">Jour</button></div>
@@ -1613,6 +1746,15 @@ const SLOT_INFO = {
  afternoon:{label:"Après-midi",time:"vers 13h30–19h"},
  evening:{label:"Soir",time:"vers 20h–22h30"}
 };
+const WEEKLY_MOODS = [
+ {id:"lagon",name:"Lagon",a:"#8ed8ca",b:"#9cc9e1",c:"#e0b486"},
+ {id:"atlantique",name:"Atlantique",a:"#79bfd8",b:"#94d7c8",c:"#d8b38b"},
+ {id:"foret-marine",name:"Forêt marine",a:"#83c9ad",b:"#8cbfce",c:"#d4a47d"},
+ {id:"mineral",name:"Bleu minéral",a:"#91b2d8",b:"#8acfc7",c:"#d8ad83"},
+ {id:"aube-cuivree",name:"Aube cuivrée",a:"#a7cbd4",b:"#9dd2bd",c:"#dfa16f"},
+ {id:"profondeur",name:"Profondeur",a:"#75afc5",b:"#7fc4b5",c:"#c99a73"},
+ {id:"ecume",name:"Écume",a:"#9bd3ca",b:"#a8c7e3",c:"#d8a777"}
+];
 const $ = id => document.getElementById(id);
 const clone = value => JSON.parse(JSON.stringify(value));
 function localDate(date) {
@@ -1836,7 +1978,22 @@ function updateNav() {
  $("page-caption").textContent=activePanel==="calendar"?"Du 10 décembre au 21 janvier · matin, après-midi et soir.":"Visualise ce que tu as déjà validé dans chaque matière.";
 }
 function setPanel(panel) { activePanel=panel;updateNav();if(panel==="progress")renderProgress(); }
+function applyWeeklyMood() {
+ const weekStart=mondayOf(selectedDate);
+ const base=parseDate("2026-12-07");
+ const weekOffset=Math.floor((parseDate(weekStart)-base)/604800000);
+ const index=((weekOffset%WEEKLY_MOODS.length)+WEEKLY_MOODS.length)%WEEKLY_MOODS.length;
+ const mood=WEEKLY_MOODS[index];
+ const root=document.documentElement;
+ root.style.setProperty("--week-a",mood.a);
+ root.style.setProperty("--week-b",mood.b);
+ root.style.setProperty("--week-c",mood.c);
+ root.dataset.weekMood=mood.id;
+ $("week-mood-label").textContent="Ambiance · "+mood.name;
+ $("week-mood-label").setAttribute("aria-label","Ambiance de la semaine : "+mood.name);
+}
 function updateRangeTitle() {
+ applyWeeklyMood();
  if(viewMode==="day")$("range-title").textContent=formatDate(selectedDate,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
  else {
   const first=mondayOf(selectedDate),last=addDays(first,6);
@@ -2007,6 +2164,10 @@ function updateHeroStats() {
  $("hero-remain").textContent=(total-done)+" séance"+(total-done>1?"s":"");
  $("hero-ring").style.setProperty("--progress",percent+"%");
  $("hero-track").style.width=percent+"%";
+ const mascotLevel=percent>=100?"complete":percent>=65?"steady":percent>=25?"moving":"start";
+ const mascotMessage=percent>=100?"Tout est validé. Bravo !":percent>=65?"Tu prends une belle avance.":percent>=25?"Ta régularité commence à payer.":percent>0?"Chaque séance compte.":"On commence à ton rythme.";
+ $("mascot-dock").dataset.level=mascotLevel;
+ $("mascot-message").textContent=mascotMessage;
 }
 function renderAll() {updateHeroStats();renderFilters();updateNav();renderCalendar();renderProgress();updateUndoButtons();}
 function changeDate(direction) {selectedDate=addDays(selectedDate,direction*(viewMode==="day"?1:7));persist();renderCalendar();}
