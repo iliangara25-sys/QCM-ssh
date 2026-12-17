@@ -1583,7 +1583,7 @@ body{
         <div class="hero-copy">
           <div class="hero-copy-text">
             <h1 class="hero-title" id="page-title">Planning de révision</h1>
-            <p class="hero-caption" id="page-caption">Du 14 décembre au 21 janvier · séances réparties entre matin, après-midi et soir.</p>
+            <p class="hero-caption" id="page-caption">Du 19 décembre au 21 janvier · 202 h 05 de révisions, sans raccourcir les séances.</p>
           </div>
         </div>
         <section class="hero-spotlight" aria-label="Progression globale et compte à rebours des examens">
@@ -1617,7 +1617,7 @@ body{
     </div>
     <main class="content">
       <div class="calendar-shell" id="calendar-shell"></div>
-      <p class="footer-note">Les séances sont rangées par matin, après-midi et soir ; les cours fixes apparaissent séparément. Clique sur un bloc pour le modifier, coche-le quand il est terminé et fais-le glisser pour le déplacer. Les blocs terminés restent visibles avec un contraste réduit. Les horaires de travail sont indicatifs.</p>
+      <p class="footer-note">139 séances de révision · 202 h 05 au total. La durée de chaque séance est conservée. Charge maximale : 6 h 30 par jour, cours du 5 janvier compris. Les 25 décembre et 1er janvier sont libres. Clique sur un bloc pour le modifier, coche-le quand il est terminé et fais-le glisser pour le déplacer. Les horaires restent indicatifs.</p>
     </main>
   </div>
   <div id="progress-panel" hidden>
@@ -1667,10 +1667,11 @@ const SUBJECTS = [
  {id:"anat",label:"Anatomie",color:"#b87965"},
  {id:"class",label:"Cours",color:"#7f91a5"}
 ];
-const CLASS_DAYS = new Set(["2026-12-10","2026-12-15","2026-12-18","2027-01-05"]);
+const CLASS_DAYS = new Set(["2027-01-05"]);
+const REST_DAYS = new Set(["2026-12-25","2027-01-01"]);
 const SLOT_INFO = {
  class:{label:"Cours",time:"horaires fixes"},
- morning:{label:"Matin",time:"vers 9h–11h"},
+ morning:{label:"Matin",time:"vers 9h–11h30"},
  afternoon:{label:"Après-midi",time:"vers 13h30–19h"},
  evening:{label:"Soir",time:"vers 20h–22h30"}
 };
@@ -1872,6 +1873,90 @@ function applyExamPlanRevision() {
  persist();
 }
 
+
+function applyRestartPlanRevision() {
+ const restartKey="las_lille_calendar_restart_20261219_v1";
+ if(localStorage.getItem(restartKey)==="1")return;
+
+ const plan=tasks
+  .filter(task=>String(task.id).startsWith("plan7-")&&task.kind!=="class")
+  .sort((a,b)=>a.date.localeCompare(b.date)||(a.order??0)-(b.order??0));
+ const totalMinutes=plan.reduce((sum,task)=>sum+(Number(task.minutes)||0),0);
+ if(plan.length!==139||totalMinutes!==12125){
+  console.warn("Planning de reprise non appliqué : le volume de référence a été modifié.");
+  return;
+ }
+
+ const dates=[];
+ for(let date="2026-12-19";date<="2027-01-21";date=addDays(date,1)){
+  if(date!=="2026-12-25"&&date!=="2027-01-01")dates.push(date);
+ }
+ const queues=new Map();
+ for(const task of plan){
+  if(!queues.has(task.category))queues.set(task.category,[]);
+  queues.get(task.category).push(task);
+ }
+ const queueState=[...queues.entries()].map(([category,items])=>({category,items,index:0}));
+ let randomState=560;
+ const random=()=>{randomState=(1664525*randomState+1013904223)>>>0;return randomState/4294967296;};
+ const daily=[];
+ for(const date of dates){
+  const cap=date==="2027-01-05"?270:390;
+  let used=0;
+  const chosen=[];
+  while(true){
+   const candidates=queueState
+    .map(queue=>({queue,task:queue.items[queue.index]}))
+    .filter(entry=>entry.task&&entry.task.minutes<=cap-used);
+   if(!candidates.length)break;
+   const minDate=candidates.reduce((minimum,entry)=>entry.task.date<minimum?entry.task.date:minimum,candidates[0].task.date);
+   const limit=parseDate(minDate);
+   limit.setDate(limit.getDate()+2);
+   const maxDate=localDate(limit);
+   const pool=candidates.filter(entry=>entry.task.date<=maxDate);
+   const scored=pool.map(entry=>({
+    ...entry,
+    score:Math.abs((cap-used)-entry.task.minutes)
+     +((Date.parse(entry.task.date)-Date.parse(minDate))/86400000)*0.4
+     +random()*30
+   })).sort((a,b)=>a.score-b.score);
+   const pick=scored[0];
+   pick.queue.index++;
+   chosen.push(pick.task);
+   used+=pick.task.minutes;
+  }
+  daily.push({date,tasks:chosen,minutes:used});
+ }
+ if(daily.length!==32||queueState.some(queue=>queue.index!==queue.items.length)){
+  console.warn("Planning de reprise non appliqué : impossible de répartir toutes les séances sans dépasser la limite journalière.");
+  return;
+ }
+
+ tasks=tasks.filter(task=>!(
+  String(task.id).startsWith("plan7-")&&task.kind==="class"&&task.date<"2026-12-19"
+ ));
+ for(const day of daily){
+  let used=0;
+  day.tasks.forEach((task,index)=>{
+   task.date=day.date;
+   if(day.date==="2027-01-05"){
+    task.slot=used+task.minutes<=330?"afternoon":"evening";
+   }else if(used===0||(used<150&&used+task.minutes<=150)){
+    task.slot="morning";
+   }else if(used+task.minutes<=330){
+    task.slot="afternoon";
+   }else{
+    task.slot="evening";
+   }
+   task.order=1000+index;
+   used+=task.minutes;
+  });
+ }
+ selectedDate="2026-12-19";
+ localStorage.setItem(restartKey,"1");
+ persist();
+}
+
 function shouldHidePastDay(date) {
  if(date>=localDate(new Date()))return false;
  const dayTasks=sortedTasks(date).filter(task=>task.kind!=="class");
@@ -1902,7 +1987,7 @@ function updateNav() {
  $("progress-panel").hidden=activePanel!=="progress";
  $("calendar-actions").hidden=activePanel!=="calendar";
  $("page-title").textContent=activePanel==="calendar"?"Planning de révision":"Ta progression";
- $("page-caption").textContent=activePanel==="calendar"?"Du 14 décembre au 21 janvier · matin, après-midi et soir.":"Visualise ce que tu as déjà validé dans chaque matière.";
+ $("page-caption").textContent=activePanel==="calendar"?"Du 19 décembre au 21 janvier · 202 h 05 de révisions, sans raccourcir les séances.":"Visualise ce que tu as déjà validé dans chaque matière.";
 }
 function setPanel(panel) { activePanel=panel;updateNav();if(panel==="progress")renderProgress(); }
 function applyWeeklyMood() {
@@ -2007,7 +2092,7 @@ function makeDayColumn(date,view) {
  const studyTasks=visible.filter(task=>task.kind!=="class");
  const studyMinutes=dayTasks.filter(task=>task.kind!=="class").reduce((sum,task)=>sum+(Number(task.minutes)||0),0);
  const classCount=visible.filter(task=>task.kind==="class").length;
- const summary=studyTasks.length?studyTasks.length+" séance(s) · "+minutesLabel(studyMinutes)+" de travail":"Aucune séance de révision";
+ const summary=studyTasks.length?studyTasks.length+" séance(s) · "+minutesLabel(studyMinutes)+" de travail":(REST_DAYS.has(date)?"Journée libre":"Aucune séance de révision");
  day.append(makeElement("div","day-total",summary+(classCount?" · "+classCount+" cours":"")));
  const slotOrder=["class","morning","afternoon","evening"];
  for(const slot of slotOrder){
@@ -2020,7 +2105,7 @@ function makeDayColumn(date,view) {
   for(const task of groupTasks)groupList.append(makeTaskCard(task));
   group.append(heading,groupList);list.append(group);
  }
- if(!visible.length)list.append(makeElement("div","empty-day",dayTasks.length?"Aucun bloc pour les matières sélectionnées.":"Aucune tâche prévue ce jour."));
+ if(!visible.length)list.append(makeElement("div","empty-day",dayTasks.length?"Aucun bloc pour les matières sélectionnées.":(REST_DAYS.has(date)?"Journée libre · repos":"Aucune tâche prévue ce jour.")));
  day.append(list);
  const footer=makeElement("div","day-footer"),add=makeElement("button","add-day","＋ Ajouter un bloc à cette date");
  add.type="button";add.addEventListener("click",()=>openNewTask(date));footer.append(add);day.append(footer);
@@ -2151,6 +2236,7 @@ $("mobile-menu").addEventListener("click",()=>$("sidebar").classList.toggle("ope
 $("calendar-actions").hidden=false;
 loadSavedState();
 applyExamPlanRevision();
+applyRestartPlanRevision();
 applySidebarState();
 const today=localDate(new Date());
 if(today>selectedDate&&today<="2027-01-21")selectedDate=today;
