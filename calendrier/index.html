@@ -1708,6 +1708,9 @@ let theme="light";
 let sidebarCollapsed=false;
 let planRevision=0;
 let examPlanRevision=0;
+let planStartLabel="19 décembre";
+let planEndLabel="21 janvier";
+let planCaption="Du 19 décembre au 21 janvier · 202 h 05 de révisions, sans raccourcir les séances.";
 let activeFilters=new Set(SUBJECTS.map(s=>s.id));
 let history=[];
 let dragId=null,dragSourceDate=null,dropMarker=null,toastTimer=null,suppressClick=false,calendarScrollTimer=null;
@@ -1957,6 +1960,107 @@ function applyRestartPlanRevision() {
  persist();
 }
 
+function applyMissedBiochimie2Revision() {
+ const revisionKey="las_lille_calendar_bio2_missed_20261220_v1";
+ if(localStorage.getItem(revisionKey)==="1")return;
+
+ const course2=tasks.find(task=>task.id==="plan7-005");
+ if(!course2)return;
+ course2.done=false;
+ course2.title="Biochimie — cours 2 : Métabolisme des glucides";
+ course2.desc="Cours long : comprendre le métabolisme des glucides, apprendre les notions et les restituer sans support.";
+
+ const pending=tasks
+  .filter(task=>String(task.id).startsWith("plan7-")&&task.kind!=="class"&&!task.done)
+  .sort((a,b)=>a.date.localeCompare(b.date)||(a.order??0)-(b.order??0));
+
+ const buildSchedule=endDate=>{
+  const dates=[];
+  for(let date="2026-12-21";date<=endDate;date=addDays(date,1)){
+   if(!REST_DAYS.has(date))dates.push(date);
+  }
+
+  const fixedMinutes=date=>tasks
+   .filter(task=>!String(task.id).startsWith("plan7-")&&task.kind!=="class"&&!task.done&&task.date===date)
+   .reduce((sum,task)=>sum+(Number(task.minutes)||0),0);
+
+  const queues=new Map();
+  for(const task of pending){
+   if(!queues.has(task.category))queues.set(task.category,[]);
+   queues.get(task.category).push(task);
+  }
+  const queueState=[...queues.entries()].map(([category,items])=>({category,items,index:0}));
+  let randomState=920;
+  const random=()=>{randomState=(1664525*randomState+1013904223)>>>0;return randomState/4294967296;};
+  const daily=[];
+
+  for(const date of dates){
+   const baseCap=date==="2027-01-05"?270:390;
+   const cap=Math.max(0,baseCap-fixedMinutes(date));
+   let used=0;
+   const chosen=[];
+
+   while(true){
+    const candidates=queueState
+     .map(queue=>({queue,task:queue.items[queue.index]}))
+     .filter(entry=>entry.task&&entry.task.minutes<=cap-used);
+    if(!candidates.length)break;
+
+    const minDate=candidates.reduce((minimum,entry)=>entry.task.date<minimum?entry.task.date:minimum,candidates[0].task.date);
+    const limit=parseDate(minDate);
+    limit.setDate(limit.getDate()+2);
+    const maxDate=localDate(limit);
+    const pool=candidates.filter(entry=>entry.task.date<=maxDate);
+    const scored=pool.map(entry=>({
+     ...entry,
+     score:Math.abs((cap-used)-entry.task.minutes)
+      +((Date.parse(entry.task.date)-Date.parse(minDate))/86400000)*0.4
+      +random()*30
+    })).sort((a,b)=>a.score-b.score);
+
+    const pick=scored[0];
+    pick.queue.index++;
+    chosen.push(pick.task);
+    used+=pick.task.minutes;
+   }
+   daily.push({date,tasks:chosen,minutes:used});
+  }
+  return {daily,complete:queueState.every(queue=>queue.index===queue.items.length)};
+ };
+
+ let result=buildSchedule("2027-01-23");
+ if(!result.complete)result=buildSchedule("2027-01-24");
+ if(!result.complete){
+  showToast("Réorganisation impossible sans dépasser la limite de travail quotidienne.");
+  return;
+ }
+
+ for(const day of result.daily){
+  let used=0;
+  day.tasks.forEach((task,index)=>{
+   task.date=day.date;
+   if(day.date==="2027-01-05"){
+    task.slot=used+task.minutes<=330?"afternoon":"evening";
+   }else if(used===0||(used<150&&used+task.minutes<=150)){
+    task.slot="morning";
+   }else if(used+task.minutes<=330){
+    task.slot="afternoon";
+   }else{
+    task.slot="evening";
+   }
+   task.order=1000+index;
+   used+=task.minutes;
+  });
+ }
+
+ planStartLabel="21 décembre";
+ planEndLabel=result.daily.some(day=>day.date==="2027-01-24"&&day.tasks.length)?"24 janvier":"23 janvier";
+ planCaption="Du "+planStartLabel+" au "+planEndLabel+" · séances redistribuées sans raccourcir les durées.";
+ selectedDate="2026-12-21";
+ localStorage.setItem(revisionKey,"1");
+ persist();
+}
+
 function shouldHidePastDay(date) {
  if(date>=localDate(new Date()))return false;
  const dayTasks=sortedTasks(date).filter(task=>task.kind!=="class");
@@ -1987,7 +2091,7 @@ function updateNav() {
  $("progress-panel").hidden=activePanel!=="progress";
  $("calendar-actions").hidden=activePanel!=="calendar";
  $("page-title").textContent=activePanel==="calendar"?"Planning de révision":"Ta progression";
- $("page-caption").textContent=activePanel==="calendar"?"Du 19 décembre au 21 janvier · 202 h 05 de révisions, sans raccourcir les séances.":"Visualise ce que tu as déjà validé dans chaque matière.";
+ $("page-caption").textContent=activePanel==="calendar"?planCaption:"Visualise ce que tu as déjà validé dans chaque matière.";
 }
 function setPanel(panel) { activePanel=panel;updateNav();if(panel==="progress")renderProgress(); }
 function applyWeeklyMood() {
@@ -2237,6 +2341,7 @@ $("calendar-actions").hidden=false;
 loadSavedState();
 applyExamPlanRevision();
 applyRestartPlanRevision();
+applyMissedBiochimie2Revision();
 applySidebarState();
 const today=localDate(new Date());
 if(today>selectedDate&&today<="2027-01-21")selectedDate=today;
