@@ -2061,6 +2061,60 @@ function applyMissedBiochimie2Revision() {
  persist();
 }
 
+function applyAnatomyLivretRevision() {
+ const revisionKey="las_lille_anatomy_livrets_20261221_v1";
+ if(localStorage.getItem(revisionKey)==="1")return;
+
+ const groups=[
+  {label:"1",ids:["plan7-035","plan7-036","plan7-037"]},
+  {label:"2",ids:["plan7-038","plan7-041"]},
+  {label:"3",ids:["plan7-042","plan7-044"]},
+  {label:"4",ids:["plan7-045","plan7-047","plan7-048"]},
+  {label:"5",ids:["plan7-051","plan7-050","plan7-054"]},
+  {label:"6",ids:["plan7-055","plan7-057"]},
+  {label:"6 bis",ids:["plan7-058","plan7-060","plan7-061"]},
+  {label:"7",ids:["plan7-064","plan7-065"]},
+  {label:"8",ids:["plan7-067","plan7-068"]},
+  {label:"9",ids:["plan7-070","plan7-071"]},
+  {label:"10",ids:["plan7-074","plan7-075"]}
+ ];
+
+ let updated=0;
+ for(const group of groups){
+  for(const id of group.ids){
+   const task=tasks.find(item=>item.id===id);
+   if(!task)continue;
+   const topic=task.title.replace(/^Anatomie — /,"");
+   task.title="Anatomie — Livret "+group.label+" · "+topic;
+   updated++;
+  }
+ }
+
+ const recallTitles={
+  "plan7-063":"Rappel espacé — Anatomie : livrets 1 à 3 (os et articulations)",
+  "plan7-087":"Rappel espacé — Anatomie : livrets 1 à 3 (ostéologie et arthrologie)",
+  "plan7-096":"Rappel espacé — Anatomie : livrets 4 à 6 (région fessière)",
+  "plan7-105":"Rappel espacé — Anatomie : livrets 6 bis à 8 (muscles de la cuisse)",
+  "plan7-109":"Rappel espacé — Anatomie : livrets 4 à 6 bis (région fessière et profonde)",
+  "plan7-121":"Rappel espacé — Anatomie : livrets 7 et 8 (quadriceps et adducteurs)",
+  "plan7-125":"Rappel espacé — Anatomie : livrets 9 et 10 (muscles de la jambe et du pied)",
+  "plan7-131":"Rappel espacé — Anatomie : livrets 1 à 3 (ostéologie et arthrologie)",
+  "plan7-136":"Anatomie — restitution générale et schémas (livrets 1 à 10)",
+  "plan7-143":"Anatomie — dernier rappel des points fragiles (livrets 1 à 10)"
+ };
+ for(const [id,title] of Object.entries(recallTitles)){
+  const task=tasks.find(item=>item.id===id);
+  if(task)task.title=title;
+ }
+
+ if(updated!==26){
+  showToast("Vérification des séances d'anatomie incomplète : "+updated+"/26.");
+  return;
+ }
+ localStorage.setItem(revisionKey,"1");
+ persist();
+}
+
 function shouldHidePastDay(date) {
  if(date>=localDate(new Date()))return false;
  const dayTasks=sortedTasks(date).filter(task=>task.kind!=="class");
@@ -2342,6 +2396,7 @@ loadSavedState();
 applyExamPlanRevision();
 applyRestartPlanRevision();
 applyMissedBiochimie2Revision();
+applyAnatomyLivretRevision();
 applySidebarState();
 const today=localDate(new Date());
 if(today>selectedDate&&today<="2027-01-21")selectedDate=today;
