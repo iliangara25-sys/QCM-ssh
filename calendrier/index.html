@@ -2115,6 +2115,50 @@ function applyAnatomyLivretRevision() {
  persist();
 }
 
+function applyQcmSessionsRevision() {
+ const revisionKey="las_lille_qcm_sessions_20261222_v1";
+ if(localStorage.getItem(revisionKey)==="1")return;
+
+ const nextOrder=date=>Math.max(-1,...tasks.filter(item=>item.date===date).map(item=>item.order??0))+1;
+
+ // Décaler le dernier apprentissage de biologie cellulaire pour garder une journée réaliste.
+ const cell7=tasks.find(item=>item.id==="plan7-034");
+ if(cell7&&!cell7.done&&cell7.date==="2026-12-22"){
+  cell7.date="2026-12-24";
+  cell7.slot="evening";
+  cell7.order=nextOrder("2026-12-24");
+ }
+
+ // Le rappel des chapitres 1 à 7 reste après l'apprentissage du chapitre 7.
+ const cellRecall=tasks.find(item=>item.id==="plan7-040");
+ if(cellRecall&&!cellRecall.done&&cellRecall.date==="2026-12-24"){
+  cellRecall.date="2026-12-29";
+  cellRecall.slot="evening";
+  cellRecall.order=nextOrder("2026-12-29");
+ }
+
+ if(!tasks.some(item=>item.id==="plan7-144")){
+  tasks.push({
+   id:"plan7-144",date:"2026-12-22",slot:"afternoon",category:"physio",
+   title:"QCM — Physiologie, cours 1",minutes:45,
+   desc:"Faire les QCM du cours 1, corriger chaque proposition et relever les notions à retravailler.",
+   phase:"practice",kind:"study",done:false,order:nextOrder("2026-12-22")
+  });
+ }
+ if(!tasks.some(item=>item.id==="plan7-145")){
+  tasks.push({
+   id:"plan7-145",date:"2026-12-22",slot:"evening",category:"chemgen",
+   title:"QCM — Chimie générale, chapitre 1 : l’atome",minutes:45,
+   desc:"Faire les QCM sur le chapitre 1, corriger chaque proposition et noter les pièges à revoir.",
+   phase:"practice",kind:"study",done:false,order:nextOrder("2026-12-22")
+  });
+ }
+
+ selectedDate="2026-12-22";
+ localStorage.setItem(revisionKey,"1");
+ persist();
+}
+
 function shouldHidePastDay(date) {
  if(date>=localDate(new Date()))return false;
  const dayTasks=sortedTasks(date).filter(task=>task.kind!=="class");
