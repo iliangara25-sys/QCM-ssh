@@ -2159,6 +2159,27 @@ function applyQcmSessionsRevision() {
  persist();
 }
 
+function correctChemistryQcmChapter() {
+ const revisionKey="las_lille_qcm_chem_chapter_20261222_v2";
+ if(localStorage.getItem(revisionKey)==="1")return;
+
+ const task=tasks.find(item=>item.id==="plan7-145");
+ if(task){
+  task.title="QCM — Chimie générale, chapitre 2";
+  task.desc="Faire les QCM sur le chapitre 2, corriger chaque proposition et noter les pièges à revoir.";
+ }else{
+  tasks.push({
+   id:"plan7-145",date:"2026-12-22",slot:"evening",category:"chemgen",
+   title:"QCM — Chimie générale, chapitre 2",minutes:45,
+   desc:"Faire les QCM sur le chapitre 2, corriger chaque proposition et noter les pièges à revoir.",
+   phase:"practice",kind:"study",done:false,
+   order:Math.max(-1,...tasks.filter(item=>item.date==="2026-12-22").map(item=>item.order??0))+1
+  });
+ }
+ localStorage.setItem(revisionKey,"1");
+ persist();
+}
+
 function shouldHidePastDay(date) {
  if(date>=localDate(new Date()))return false;
  const dayTasks=sortedTasks(date).filter(task=>task.kind!=="class");
@@ -2442,6 +2463,7 @@ applyRestartPlanRevision();
 applyMissedBiochimie2Revision();
 applyAnatomyLivretRevision();
 applyQcmSessionsRevision();
+correctChemistryQcmChapter();
 applySidebarState();
 const today=localDate(new Date());
 if(today>selectedDate&&today<="2027-01-21")selectedDate=today;
