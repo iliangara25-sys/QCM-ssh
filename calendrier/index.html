@@ -2180,6 +2180,145 @@ function correctChemistryQcmChapter() {
  persist();
 }
 
+
+function applyHolidayCatchupRevision() {
+ const revisionKey="las_lille_catchup_20261225_v1";
+ if(localStorage.getItem(revisionKey)==="1")return;
+
+ // Le 25 décembre devient exceptionnellement une journée de travail.
+ REST_DAYS.delete("2026-12-25");
+
+ // Priorité au rattrapage des séances manquées mercredi et jeudi,
+ // avec les chapitres 2 et 3 de physiologie dès aujourd'hui.
+ const assignments=[
+  {id:"plan7-021",date:"2026-12-25",slot:"afternoon"},
+  {id:"plan7-024",date:"2026-12-25",slot:"afternoon"},
+  {id:"plan7-008",date:"2026-12-25",slot:"evening"},
+  {id:"plan7-017",date:"2026-12-25",slot:"evening"},
+
+  {id:"plan7-015",date:"2026-12-26",slot:"morning"},
+  {id:"plan7-014",date:"2026-12-26",slot:"afternoon"},
+  {id:"plan7-012",date:"2026-12-26",slot:"afternoon"},
+  {id:"plan7-007",date:"2026-12-26",slot:"evening"},
+  {id:"plan7-010",date:"2026-12-26",slot:"evening"},
+  {id:"plan7-013",date:"2026-12-26",slot:"evening"},
+
+  {id:"plan7-029",date:"2026-12-27",slot:"morning"},
+  {id:"plan7-032",date:"2026-12-27",slot:"afternoon"},
+  {id:"plan7-101",date:"2026-12-27",slot:"evening"},
+  {id:"plan7-025",date:"2026-12-27",slot:"evening"},
+  {id:"plan7-016",date:"2026-12-27",slot:"evening"},
+  {id:"plan7-026",date:"2026-12-27",slot:"evening"}
+ ];
+
+ const capFor=date=>date==="2027-01-05"?270:390;
+ const customMinutes=date=>tasks
+  .filter(task=>!String(task.id).startsWith("plan7-")&&task.kind!=="class"&&!task.done&&task.date===date)
+  .reduce((sum,task)=>sum+(Number(task.minutes)||0),0);
+
+ const fixedAssignments=[];
+ const fixedIds=new Set();
+ const usedByDate=new Map();
+ for(const assignment of assignments){
+  const task=tasks.find(item=>item.id===assignment.id);
+  if(!task||task.done)continue;
+  const used=usedByDate.has(assignment.date)
+   ?usedByDate.get(assignment.date)
+   :customMinutes(assignment.date);
+  if(used+(Number(task.minutes)||0)>capFor(assignment.date))continue;
+  const order=fixedAssignments.filter(item=>item.date===assignment.date).length+1000;
+  fixedAssignments.push({...assignment,task,order});
+  fixedIds.add(task.id);
+  usedByDate.set(assignment.date,used+(Number(task.minutes)||0));
+ }
+
+ // Les autres séances non terminées sont redistribuées à partir du 28 décembre.
+ const pending=tasks
+  .filter(task=>String(task.id).startsWith("plan7-")&&task.kind!=="class"&&!task.done&&task.date>="2026-12-23"&&!fixedIds.has(task.id))
+  .sort((a,b)=>a.date.localeCompare(b.date)||(a.order??0)-(b.order??0));
+
+ const dates=[];
+ for(let date="2026-12-28";date<="2027-01-24";date=addDays(date,1)){
+  if(!REST_DAYS.has(date))dates.push(date);
+ }
+ const queues=new Map();
+ for(const task of pending){
+  if(!queues.has(task.category))queues.set(task.category,[]);
+  queues.get(task.category).push(task);
+ }
+ const queueState=[...queues.entries()].map(([category,items])=>({category,items,index:0}));
+ let randomState=1225;
+ const random=()=>{randomState=(1664525*randomState+1013904223)>>>0;return randomState/4294967296;};
+ const daily=[];
+
+ for(const date of dates){
+  const cap=Math.max(0,capFor(date)-customMinutes(date));
+  let used=0;
+  const chosen=[];
+  while(true){
+   const candidates=queueState
+    .map(queue=>({queue,task:queue.items[queue.index]}))
+    .filter(entry=>entry.task&&entry.task.minutes<=cap-used);
+   if(!candidates.length)break;
+
+   const minDate=candidates.reduce((minimum,entry)=>entry.task.date<minimum?entry.task.date:minimum,candidates[0].task.date);
+   const maxDate=addDays(minDate,2);
+   const pool=candidates.filter(entry=>entry.task.date<=maxDate);
+   const scored=pool.map(entry=>({
+    ...entry,
+    score:Math.abs((cap-used)-entry.task.minutes)
+     +((Date.parse(entry.task.date)-Date.parse(minDate))/86400000)*0.4
+     +random()*30
+   })).sort((a,b)=>a.score-b.score);
+
+   const pick=scored[0];
+   pick.queue.index++;
+   chosen.push(pick.task);
+   used+=pick.task.minutes;
+  }
+  daily.push({date,tasks:chosen,minutes:used});
+ }
+
+ if(queueState.some(queue=>queue.index!==queue.items.length)){
+  showToast("Rattrapage non appliqué : le planning ne tient pas jusqu'au 24 janvier.");
+  return;
+ }
+
+ for(const assignment of fixedAssignments){
+  assignment.task.date=assignment.date;
+  assignment.task.slot=assignment.slot;
+  assignment.task.order=assignment.order;
+ }
+ for(const day of daily){
+  let used=0;
+  day.tasks.forEach((task,index)=>{
+   task.date=day.date;
+   if(day.date==="2027-01-05"){
+    task.slot=used+task.minutes<=330?"afternoon":"evening";
+   }else if(used===0||(used<150&&used+task.minutes<=150)){
+    task.slot="morning";
+   }else if(used+task.minutes<=330){
+    task.slot="afternoon";
+   }else{
+    task.slot="evening";
+   }
+   task.order=1000+index;
+   used+=task.minutes;
+  });
+ }
+
+ const chapter2=tasks.find(task=>task.id==="plan7-021");
+ if(chapter2){
+  chapter2.desc="Terminer les dernières parties du chapitre 2 en reprenant exactement là où tu t'étais arrêté, sans recommencer les parties déjà maîtrisées.";
+ }
+ planStartLabel="25 décembre";
+ planEndLabel="24 janvier";
+ planCaption="Rattrapage du 25 au 27 décembre · durées conservées, séances restantes redistribuées jusqu'au 24 janvier.";
+ selectedDate="2026-12-25";
+ localStorage.setItem(revisionKey,"1");
+ persist();
+}
+
 function shouldHidePastDay(date) {
  if(date>=localDate(new Date()))return false;
  const dayTasks=sortedTasks(date).filter(task=>task.kind!=="class");
@@ -2464,6 +2603,7 @@ applyMissedBiochimie2Revision();
 applyAnatomyLivretRevision();
 applyQcmSessionsRevision();
 correctChemistryQcmChapter();
+applyHolidayCatchupRevision();
 applySidebarState();
 const today=localDate(new Date());
 if(today>selectedDate&&today<="2027-01-21")selectedDate=today;
