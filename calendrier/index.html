@@ -2183,13 +2183,22 @@ function correctChemistryQcmChapter() {
 
 function applyHolidayCatchupRevision() {
  const revisionKey="las_lille_catchup_20261225_v1";
- if(localStorage.getItem(revisionKey)==="1")return;
+ const restorePlanLabels=()=>{
+  planStartLabel="25 décembre";
+  planEndLabel="24 janvier";
+  planCaption="Rattrapage du 25 au 27 décembre · durées conservées, séances restantes redistribuées jusqu'au 24 janvier.";
+ };
 
- // Le 25 décembre devient exceptionnellement une journée de travail.
+ // Le 25 décembre est exceptionnellement une journée de travail.
  REST_DAYS.delete("2026-12-25");
 
- // Priorité au rattrapage des séances manquées mercredi et jeudi,
- // avec les chapitres 2 et 3 de physiologie dès aujourd'hui.
+ // Les libellés sont rétablis après chaque actualisation, car ils ne font pas
+ // partie des préférences enregistrées dans le navigateur.
+ if(localStorage.getItem(revisionKey)==="1"){
+  restorePlanLabels();
+  return;
+ }
+
  const assignments=[
   {id:"plan7-021",date:"2026-12-25",slot:"afternoon"},
   {id:"plan7-024",date:"2026-12-25",slot:"afternoon"},
@@ -2218,7 +2227,9 @@ function applyHolidayCatchupRevision() {
 
  const fixedAssignments=[];
  const fixedIds=new Set();
+ const targetIds=new Set(assignments.map(item=>item.id));
  const usedByDate=new Map();
+
  for(const assignment of assignments){
   const task=tasks.find(item=>item.id===assignment.id);
   if(!task||task.done)continue;
@@ -2232,55 +2243,84 @@ function applyHolidayCatchupRevision() {
   usedByDate.set(assignment.date,used+(Number(task.minutes)||0));
  }
 
- // Les autres séances non terminées sont redistribuées à partir du 28 décembre.
+ // Les séances manquées sont replacées après le week-end.
+ // Si un bloc prioritaire n'a pas pu tenir le 25, 26 ou 27 à cause d'un
+ // bloc personnel déjà présent, il est lui aussi repris dans la redistribution.
  const pending=tasks
-  .filter(task=>String(task.id).startsWith("plan7-")&&task.kind!=="class"&&!task.done&&task.date>="2026-12-23"&&!fixedIds.has(task.id))
+  .filter(task=>
+   String(task.id).startsWith("plan7-")&&
+   task.kind!=="class"&&
+   !task.done&&
+   (task.date>="2026-12-23"||targetIds.has(task.id))&&
+   !fixedIds.has(task.id)
+  )
   .sort((a,b)=>a.date.localeCompare(b.date)||(a.order??0)-(b.order??0));
 
  const dates=[];
  for(let date="2026-12-28";date<="2027-01-24";date=addDays(date,1)){
   if(!REST_DAYS.has(date))dates.push(date);
  }
+
  const queues=new Map();
  for(const task of pending){
   if(!queues.has(task.category))queues.set(task.category,[]);
   queues.get(task.category).push(task);
  }
  const queueState=[...queues.entries()].map(([category,items])=>({category,items,index:0}));
- let randomState=1225;
- const random=()=>{randomState=(1664525*randomState+1013904223)>>>0;return randomState/4294967296;};
  const daily=[];
 
+ // Programmation par sac à dos : pour chaque journée, on choisit les préfixes
+ // de chaque matière qui remplissent au mieux la capacité, sans inverser
+ // l'ordre des séances d'une même matière.
  for(const date of dates){
   const cap=Math.max(0,capFor(date)-customMinutes(date));
-  let used=0;
-  const chosen=[];
-  while(true){
-   const candidates=queueState
-    .map(queue=>({queue,task:queue.items[queue.index]}))
-    .filter(entry=>entry.task&&entry.task.minutes<=cap-used);
-   if(!candidates.length)break;
+  let states=new Map([[0,{counts:[],age:0}]]);
 
-   const minDate=candidates.reduce((minimum,entry)=>entry.task.date<minimum?entry.task.date:minimum,candidates[0].task.date);
-   const maxDate=addDays(minDate,2);
-   const pool=candidates.filter(entry=>entry.task.date<=maxDate);
-   const scored=pool.map(entry=>({
-    ...entry,
-    score:Math.abs((cap-used)-entry.task.minutes)
-     +((Date.parse(entry.task.date)-Date.parse(minDate))/86400000)*0.4
-     +random()*30
-   })).sort((a,b)=>a.score-b.score);
+  for(const queue of queueState){
+   const options=[{minutes:0,count:0,age:0}];
+   let prefixMinutes=0;
+   let prefixAge=0;
 
-   const pick=scored[0];
-   pick.queue.index++;
-   chosen.push(pick.task);
-   used+=pick.task.minutes;
+   for(let count=1;queue.index+count<=queue.items.length;count++){
+    const task=queue.items[queue.index+count-1];
+    prefixMinutes+=Number(task.minutes)||0;
+    prefixAge+=Date.parse(task.date)/86400000;
+    if(prefixMinutes>cap)break;
+    options.push({minutes:prefixMinutes,count,age:prefixAge});
+   }
+
+   const nextStates=new Map();
+   for(const [used,state] of states){
+    for(const option of options){
+     const total=used+option.minutes;
+     if(total>cap)continue;
+     const candidate={counts:[...state.counts,option.count],age:state.age+option.age};
+     const previous=nextStates.get(total);
+     if(!previous||candidate.age<previous.age)nextStates.set(total,candidate);
+    }
+   }
+   states=nextStates;
   }
-  daily.push({date,tasks:chosen,minutes:used});
+
+  let bestMinutes=-1;
+  let bestState=null;
+  for(const [used,state] of states){
+   if(used>bestMinutes||(used===bestMinutes&&(!bestState||state.age<bestState.age))){
+    bestMinutes=used;
+    bestState=state;
+   }
+  }
+
+  const chosen=[];
+  queueState.forEach((queue,index)=>{
+   const count=bestState?.counts[index]||0;
+   for(let i=0;i<count;i++)chosen.push(queue.items[queue.index++]);
+  });
+  daily.push({date,tasks:chosen,minutes:Math.max(0,bestMinutes)});
  }
 
  if(queueState.some(queue=>queue.index!==queue.items.length)){
-  showToast("Rattrapage non appliqué : le planning ne tient pas jusqu'au 24 janvier.");
+  showToast("Rattrapage non appliqué : la charge dépasse la capacité disponible jusqu'au 24 janvier.");
   return;
  }
 
@@ -2289,6 +2329,7 @@ function applyHolidayCatchupRevision() {
   assignment.task.slot=assignment.slot;
   assignment.task.order=assignment.order;
  }
+
  for(const day of daily){
   let used=0;
   day.tasks.forEach((task,index)=>{
@@ -2311,14 +2352,12 @@ function applyHolidayCatchupRevision() {
  if(chapter2){
   chapter2.desc="Terminer les dernières parties du chapitre 2 en reprenant exactement là où tu t'étais arrêté, sans recommencer les parties déjà maîtrisées.";
  }
- planStartLabel="25 décembre";
- planEndLabel="24 janvier";
- planCaption="Rattrapage du 25 au 27 décembre · durées conservées, séances restantes redistribuées jusqu'au 24 janvier.";
+
+ restorePlanLabels();
  selectedDate="2026-12-25";
  localStorage.setItem(revisionKey,"1");
  persist();
 }
-
 function shouldHidePastDay(date) {
  if(date>=localDate(new Date()))return false;
  const dayTasks=sortedTasks(date).filter(task=>task.kind!=="class");
