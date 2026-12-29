@@ -2358,6 +2358,37 @@ function applyHolidayCatchupRevision() {
  localStorage.setItem(revisionKey,"1");
  persist();
 }
+function applyPhysiologyFourChapterCorrection() {
+ const revisionKey="las_lille_physio_four_chapters_20261229_v1";
+ if(localStorage.getItem(revisionKey)==="1")return;
+
+ // Le cours de physiologie ne comporte que quatre chapitres :
+ // supprimer l'ancienne séance erronée du chapitre 5.
+ tasks=tasks.filter(task=>task.id!=="plan7-032");
+
+ const corrections={
+  "plan7-101":{
+   title:"Rappel espacé — physiologie : chapitres 1 à 4",
+   desc:"Retrouver les mécanismes des quatre chapitres sans relire le cours."
+  },
+  "plan7-113":{
+   title:"Rappel espacé — physiologie : mécanismes des 4 chapitres",
+   desc:"Restitution active des mécanismes des quatre chapitres, avec vérification ciblée."
+  },
+  "plan7-138":{
+   title:"Physiologie — restitution des 4 chapitres",
+   desc:"Retrouver les mécanismes et les liens entre les quatre chapitres sans support."
+  }
+ };
+ for(const [id,correction] of Object.entries(corrections)){
+  const task=tasks.find(item=>item.id===id);
+  if(task)Object.assign(task,correction);
+ }
+
+ localStorage.setItem(revisionKey,"1");
+ persist();
+}
+
 function shouldHidePastDay(date) {
  if(date>=localDate(new Date()))return false;
  const dayTasks=sortedTasks(date).filter(task=>task.kind!=="class");
@@ -2643,6 +2674,7 @@ applyAnatomyLivretRevision();
 applyQcmSessionsRevision();
 correctChemistryQcmChapter();
 applyHolidayCatchupRevision();
+applyPhysiologyFourChapterCorrection();
 applySidebarState();
 const today=localDate(new Date());
 if(today>selectedDate&&today<="2027-01-21")selectedDate=today;
